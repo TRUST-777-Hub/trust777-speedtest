@@ -251,3 +251,5 @@ a { color: inherit; }
   .explain { grid-template-columns: 1fr; }
   .btn-outline { padding: 0.5rem 1rem; font-size: 0.9rem; }
 }
+/* Button while a test is running */
+.btn-start:disabled { opacity: 0.6; cursor: wait; transform: none; }
