@@ -22,11 +22,19 @@ const MEASUREMENTS = [
   { type: 'upload', bytes: 2.5e7, count: 3 },
 ]
 
+// How often we send live numbers to the page (in milliseconds).
+// 120 ms is about 8 updates per second: smooth, without wasting effort.
+const LIVE_UPDATE_MS = 120
+
 // Cloudflare reports speed in bits per second. People think in megabits (Mbps).
 const toMbps = (bps) => (bps ? bps / 1_000_000 : 0)
 
+// The speed of the most recent single file transfer.
+// It jumps around more than the final figure, which makes the gauge feel alive.
+const latestMbps = (points) => (points.length ? toMbps(points[points.length - 1].bps) : 0)
+
 // Runs ONE full test.
-// onProgress is a function we call every time a new number arrives,
+// onProgress(phase, numbers, liveMbps) is called many times a second
 // so the page can update live.
 // It returns a Promise: a value that arrives later, when the test is done.
 export function runOneTest(onProgress) {
@@ -36,6 +44,8 @@ export function runOneTest(onProgress) {
       measurements: MEASUREMENTS,
       logAimApiUrl: null,         // privacy: don't send the final result to Cloudflare's logging service
     })
+
+    let phase = 'latency'
 
     // Collects the latest numbers in one tidy object.
     const readNumbers = () => {
@@ -48,14 +58,27 @@ export function runOneTest(onProgress) {
       }
     }
 
-    // Called by the engine whenever a measurement updates.
-    // "type" tells us which phase we're in: latency, download or upload.
-    engine.onResultsChange = ({ type }) => {
-      onProgress(type, readNumbers())
+    // The speed to show on the gauge right now.
+    const readLive = () => {
+      const r = engine.results
+      if (phase === 'download') return latestMbps(r.getDownloadBandwidthPoints())
+      if (phase === 'upload') return latestMbps(r.getUploadBandwidthPoints())
+      return 0
     }
 
+    // The engine tells us when it moves to a new phase.
+    engine.onResultsChange = ({ type }) => {
+      if (type === 'latency' || type === 'download' || type === 'upload') phase = type
+    }
+
+    // A timer that sends fresh numbers to the page about 8 times a second.
+    const timer = setInterval(() => onProgress(phase, readNumbers(), readLive()), LIVE_UPDATE_MS)
+
     // Called once, when every measurement is done.
-    engine.onFinish = () => resolve(readNumbers())
+    engine.onFinish = () => {
+      clearInterval(timer)        // always stop timers you start
+      resolve(readNumbers())
+    }
 
     // Most errors are small and the engine carries on, so we only log them.
     engine.onError = (error) => console.warn('Speed test warning:', error)

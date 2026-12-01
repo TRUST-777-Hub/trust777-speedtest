@@ -253,3 +253,33 @@ a { color: inherit; }
 }
 /* Button while a test is running */
 .btn-start:disabled { opacity: 0.6; cursor: wait; transform: none; }
+/* =========================================================
+   7. MILESTONE 3: moving gauge, run dots, run summary
+   ========================================================= */
+
+.runs li { transition: color 0.3s ease; }
+.runs li.active { color: var(--text); }
+.runs li.active::before {
+  border-color: var(--violet);
+  background: var(--violet);
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+.runs li.done { color: var(--text); }
+.runs li.done::before { border-color: #2f6bff; background: #2f6bff; }
+
+@keyframes pulse { from { opacity: 0.35; } to { opacity: 1; } }
+
+.run-summary { color: var(--muted); font-size: 0.95rem; margin: 0.6rem 0 0; min-height: 1.5em; }
+
+/* While testing, the gauge glows and slowly shifts colour */
+.gauge.testing svg { animation: gauge-glow 1.6s ease-in-out infinite alternate; }
+@keyframes gauge-glow {
+  from { filter: drop-shadow(0 0 6px rgb(47 107 255 / 0.55)) hue-rotate(0deg); }
+  to   { filter: drop-shadow(0 0 18px rgb(255 95 162 / 0.6)) hue-rotate(35deg); }
+}
+
+/* People who turn off animations in Windows settings get a calm page */
+@media (prefers-reduced-motion: reduce) {
+  .gauge.testing svg { animation: none; }
+  .runs li.active::before { animation: none; }
+}

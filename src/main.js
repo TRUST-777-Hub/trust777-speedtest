@@ -1,13 +1,19 @@
 // main.js is the starting point for all our JavaScript.
-// It controls the PAGE. The measuring itself lives in speedtest.js.
+// It controls the PAGE. Measuring lives in speedtest.js, maths in results.js.
 import './style.css'
 import { runOneTest } from './speedtest.js'
+import { combineRuns } from './results.js'
+
+const TOTAL_RUNS = 3
 
 // Find the parts of the page we want to control, using their ids.
 const startButton = document.querySelector('#start-btn')
 const phaseText = document.querySelector('#phase')
 const afterTest = document.querySelector('#after-test')
 const liveSpeed = document.querySelector('#live-speed')
+const gaugeFill = document.querySelector('.gauge-fill')
+const runDots = document.querySelectorAll('.runs li')
+const runSummary = document.querySelector('#run-summary')
 const fields = {
   download: document.querySelector('#download'),
   upload: document.querySelector('#upload'),
@@ -17,9 +23,9 @@ const fields = {
 
 // Friendly text for each phase the engine reports.
 const PHASE_TEXT = {
-  latency: 'Measuring ping and jitter...',
-  download: 'Measuring download speed...',
-  upload: 'Measuring upload speed...',
+  latency: 'measuring ping and jitter',
+  download: 'measuring download speed',
+  upload: 'measuring upload speed',
 }
 
 // Rounds a number for display: 1 decimal place for small numbers, none for big ones.
@@ -32,37 +38,72 @@ function showNumbers(numbers) {
   }
 }
 
+// Moves the gauge. The arc is 252 units long: 252 = empty, 0 = full.
+// We use a "log scale" so 10, 100 and 1000 Mbps are spread evenly.
+// Otherwise everything under 100 Mbps would barely move the needle.
+function setGauge(mbps) {
+  const fraction = Math.min(Math.log10(1 + mbps) / Math.log10(1001), 1)
+  gaugeFill.style.strokeDashoffset = 252 * (1 - fraction)
+  liveSpeed.textContent = show(mbps)
+}
+
+// Colours the run dots: done, running now, or waiting.
+function setRunDots(currentRun) {
+  runDots.forEach((dot, index) => {
+    dot.classList.toggle('done', index < currentRun)
+    dot.classList.toggle('active', index === currentRun)
+  })
+}
+
 startButton.addEventListener('click', async () => {
-  // 1. Lock the button so nobody starts two tests at once.
+  // 1. Reset the page and lock the button.
   startButton.disabled = true
   startButton.textContent = 'Testing...'
   afterTest.hidden = true
+  runSummary.textContent = ''
+  showNumbers({})
+  setGauge(0)
 
-  // 2. Run the test. "await" pauses here until the test finishes,
-  //    while onProgress keeps the page updated in the meantime.
-  const result = await runOneTest((phase, numbers) => {
-    phaseText.textContent = PHASE_TEXT[phase] ?? 'Testing...'
-    showNumbers(numbers)
-    // The big gauge number shows whatever direction we're measuring right now.
-    const current = phase === 'upload' ? numbers.upload : numbers.download
-    liveSpeed.textContent = show(current)
-  })
+  // 2. Run the test 3 times in a row, keeping every result.
+  const runs = []
+  for (let i = 0; i < TOTAL_RUNS; i++) {
+    setRunDots(i)
 
-  // 3. If nothing could be measured, the test server was unreachable.
-  //    Tell the person plainly instead of showing zeros.
-  if (result.download === 0 && result.upload === 0) {
-    phaseText.textContent = "We couldn't reach the test server. Check your connection and try again."
-    startButton.disabled = false
-    startButton.textContent = 'Try again'
-    return
+    const run = await runOneTest((phase, numbers) => {
+      phaseText.textContent = `Run ${i + 1} of ${TOTAL_RUNS}: ${PHASE_TEXT[phase] ?? 'testing'}...`
+      showNumbers(numbers)
+      setGauge(phase === 'upload' ? numbers.upload : numbers.download)
+    })
+
+    // If nothing could be measured, the test server was unreachable.
+    if (run.download === 0 && run.upload === 0) {
+      phaseText.textContent = "We couldn't reach the test server. Check your connection and try again."
+      setRunDots(-1)
+      setGauge(0)
+      startButton.disabled = false
+      startButton.textContent = 'Try again'
+      return
+    }
+
+    runs.push(run)
+    console.log(`TRUST777 run ${i + 1}:`, run)
   }
 
-  // 4. Show the final numbers and log them for checking.
-  showNumbers(result)
-  liveSpeed.textContent = show(result.download)
-  console.log('TRUST777 result:', result)
+  // 3. Combine the 3 runs into one answer and show it.
+  const final = combineRuns(runs)
+  console.log('TRUST777 final result:', final)
+  setRunDots(TOTAL_RUNS)
+  showNumbers(final)
+  setGauge(final.download)
 
-  phaseText.textContent = 'Test finished. Here is what your numbers mean.'
+  runSummary.textContent = runs
+    .map((run, i) => `Run ${i + 1}: ${show(run.download)} down / ${show(run.upload)} up`)
+    .join('   ·   ')
+
+  phaseText.textContent = final.stable
+    ? 'All 3 runs agreed. Your result is reliable.'
+    : 'Your speed changed a lot between runs. Another device or Wi-Fi interference may be using your connection.'
+
   afterTest.hidden = false
   startButton.disabled = false
   startButton.textContent = 'Test again'
