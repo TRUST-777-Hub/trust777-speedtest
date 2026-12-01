@@ -1,0 +1,5 @@
+# Every search engine is welcome to read the whole site
+User-agent: *
+Allow: /
+
+Sitemap: https://trust777-speedtest.trust7.workers.dev/sitemap.xml
