@@ -377,3 +377,10 @@ a { color: inherit; }
 .tips h3 { margin: 0 0 0.35rem; font-size: 1.2rem; }
 .tips p { margin: 0.3rem 0 0 !important; }
 .tips .how { color: var(--text) !important; }
+/* =========================================================
+   9. MILESTONE 6: Windows app download
+   ========================================================= */
+.app-download { text-align: center; }
+.app-download p { max-width: 36em; margin-left: auto; margin-right: auto; }
+.btn-link { display: inline-block; text-decoration: none; margin-top: 1.5rem; }
+.app-download .data-note a { color: var(--text); }
