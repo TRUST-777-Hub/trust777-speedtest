@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- 1. Basic setup: text encoding + make the page fit phone screens -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- 2. SEO: what Google shows in search results -->
+    <title>TRUST777 Speed Test – Free Internet Speed Test, Explained Simply</title>
+    <meta
+      name="description"
+      content="Test your download, upload, ping and jitter for free. TRUST777 runs 3 tests for an accurate result and explains what your speed means in plain English."
+    />
+    <meta name="theme-color" content="#0b0f1f" />
+    <link rel="icon" type="image/png" href="/trust777-icon.png" />
+
+    <!-- 3. Fonts: a pixel font for the logo, a clean font for everything else -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- ===== HEADER: logo + navigation ===== -->
+    <header class="site-header">
+      <a class="logo" href="/" aria-label="TRUST777 home">
+        <img src="/trust777-icon.png" alt="" width="36" height="36" />
+        <span>TRUST<b>777</b></span>
+      </a>
+      <nav class="nav">
+        <a href="#learn">Learn</a>
+        <a href="#tips">Windows tips</a>
+        <a class="btn-outline" href="#download">Get the app</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ===== TEST PANEL: the heart of the site ===== -->
+      <section class="test-panel" aria-labelledby="test-title">
+        <h1 id="test-title">How fast is your internet, really?</h1>
+        <p class="subtitle">
+          We test 3 times and average the results, then tell you what your speed means in plain English.
+        </p>
+
+        <!-- The gauge. Milestone 3 will make the needle move. -->
+        <div class="gauge">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="brand" x1="0" x2="1">
+                <stop offset="0" stop-color="#004aad" />
+                <stop offset="1" stop-color="#ca6ce6" />
+              </linearGradient>
+            </defs>
+            <path class="gauge-track" d="M20 105 A80 80 0 0 1 180 105" />
+            <path class="gauge-fill" d="M20 105 A80 80 0 0 1 180 105" />
+          </svg>
+          <div class="gauge-readout">
+            <span class="gauge-value" id="live-speed">0</span>
+            <span class="gauge-unit">Mbps</span>
+          </div>
+        </div>
+
+        <p class="phase" id="phase">Ready when you are</p>
+        <button class="btn-start" id="start-btn" type="button">Start test</button>
+        <p class="data-note">Uses about 100–300 MB of data on fast connections.</p>
+
+        <!-- Run progress: 3 dots, one per run -->
+        <ol class="runs" aria-label="Test runs">
+          <li>Run 1</li>
+          <li>Run 2</li>
+          <li>Run 3</li>
+        </ol>
+
+        <!-- The 4 numbers we measure -->
+        <div class="metrics">
+          <article class="metric">
+            <h2>Download</h2>
+            <p class="metric-value"><span id="download">–</span> <small>Mbps</small></p>
+            <p class="metric-help">How fast data reaches you. Streaming and browsing depend on it.</p>
+          </article>
+          <article class="metric">
+            <h2>Upload</h2>
+            <p class="metric-value"><span id="upload">–</span> <small>Mbps</small></p>
+            <p class="metric-help">How fast you send data. Video calls and backups depend on it.</p>
+          </article>
+          <article class="metric">
+            <h2>Ping</h2>
+            <p class="metric-value"><span id="ping">–</span> <small>ms</small></p>
+            <p class="metric-help">The delay before anything happens. Gamers feel this as lag.</p>
+          </article>
+          <article class="metric">
+            <h2>Jitter</h2>
+            <p class="metric-value"><span id="jitter">–</span> <small>ms</small></p>
+            <p class="metric-help">How much that delay wobbles. High jitter makes calls choppy.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== LEARN: plain-English explanations (great for Google too) ===== -->
+      <section id="learn" class="section">
+        <h2>What are we actually testing?</h2>
+        <p>Full explanations arrive in Milestone 4.</p>
+      </section>
+
+      <!-- ===== WINDOWS TIPS ===== -->
+      <section id="tips" class="section">
+        <h2>Safe Windows tips to speed things up</h2>
+        <p>Personalised tips based on your result arrive in Milestone 4.</p>
+      </section>
+
+      <!-- ===== DOWNLOAD THE APP ===== -->
+      <section id="download" class="section">
+        <h2>TRUST777 for Windows</h2>
+        <p>A small, portable app. Coming in Milestone 6.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 TRUST777. Free and educational.</p>
+      <p>Tests run on Cloudflare's network, which sees your IP address like any website. We store nothing.</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
