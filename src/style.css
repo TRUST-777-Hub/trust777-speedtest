@@ -1,40 +1,53 @@
 /* =========================================================
    1. BRAND TOKENS
-   Every colour and font lives here once. Change it here and
-   the whole site updates. These are called "CSS variables".
+   Every colour, font and size lives here once. Change it here
+   and the whole site updates. These are called "CSS variables".
    ========================================================= */
 :root {
   --blue: #004aad;           /* left side of the logo gradient */
   --violet: #ca6ce6;         /* right side of the logo gradient */
-  --gradient: linear-gradient(90deg, var(--blue), var(--violet));
+  --gradient: linear-gradient(90deg, #2f6bff, var(--violet));
 
   --bg: #0b0f1f;             /* page background: deep navy */
   --surface: #141a30;        /* cards sit on this */
   --line: #262e4d;           /* thin borders */
-  --text: #eef1fb;           /* main text */
-  --muted: #9aa3c2;          /* secondary text */
+  --text: #f3f5fc;           /* main text */
+  --muted: #b3bad6;          /* secondary text, still easy to read */
 
-  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
-  --font-logo: 'Silkscreen', 'Consolas', monospace;
-  --font-numbers: 'JetBrains Mono', 'Consolas', monospace;
+  --font-heading: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
 
-  --radius: 14px;
+  --radius: 18px;
+  --page-width: 1180px;
 }
 
 /* =========================================================
    2. BASICS
+   18px base text: comfortable to read on any screen
    ========================================================= */
 * { box-sizing: border-box; }
 
+html { font-size: 18px; scroll-behavior: smooth; }
+
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(47 107 255 / 0.18), transparent),
+    var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.6;
 }
 
+h1, h2, h3 { font-family: var(--font-heading); letter-spacing: -0.02em; }
 a { color: inherit; }
+
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
 /* =========================================================
    3. HEADER
@@ -45,58 +58,64 @@ a { color: inherit; }
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  max-width: 1100px;
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 1rem 1.25rem;
+  padding: 1.25rem 1.25rem;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.7rem;
   text-decoration: none;
-  font-family: var(--font-logo);
-  font-size: 1.35rem;
-  letter-spacing: 0.04em;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
 }
-.logo img { border-radius: 8px; }
-.logo b {
-  font-weight: 400;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.logo img { border-radius: 10px; }
+.logo b { font-weight: 800; }
+.logo b { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-.nav { display: flex; align-items: center; gap: 1.25rem; }
-.nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
-.nav a:hover { color: var(--text); }
+.nav { display: flex; align-items: center; gap: 1.5rem; }
 
 .btn-outline {
-  border: 1px solid var(--line);
-  padding: 0.45rem 0.9rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 1.5px solid var(--line);
+  padding: 0.65rem 1.3rem;
   border-radius: 999px;
+  transition: border-color 0.2s ease;
 }
+.btn-outline:hover { border-color: var(--violet); }
 
 /* =========================================================
    4. TEST PANEL
    ========================================================= */
 .test-panel {
-  max-width: 1100px;
+  max-width: var(--page-width);
   margin: 1.5rem auto 0;
-  padding: 2.5rem 1.25rem 3rem;
+  padding: 2.5rem 1.25rem 3.5rem;
   text-align: center;
 }
 
 .test-panel h1 {
-  font-size: clamp(1.9rem, 5vw, 3rem);   /* grows with screen size */
-  line-height: 1.15;
+  font-size: clamp(2.4rem, 6vw, 4rem);   /* grows with screen size */
+  font-weight: 800;
+  line-height: 1.08;
   margin: 0;
 }
-.subtitle { color: var(--muted); max-width: 52ch; margin: 0.75rem auto 0; }
+.subtitle {
+  color: var(--muted);
+  font-size: 1.2rem;
+  max-width: 34em;
+  margin: 1rem auto 0;
+}
 
 /* --- Gauge --- */
-.gauge { position: relative; width: min(340px, 100%); margin: 2rem auto 0; }
+.gauge { position: relative; width: min(440px, 100%); margin: 2.5rem auto 0; }
 .gauge svg { display: block; width: 100%; }
 .gauge-track, .gauge-fill { fill: none; stroke-width: 14; stroke-linecap: round; }
 .gauge-track { stroke: var(--line); }
@@ -107,46 +126,52 @@ a { color: inherit; }
 }
 .gauge-readout {
   position: absolute;
-  left: 0; right: 0; bottom: 0.2rem;
+  left: 0; right: 0; bottom: 0.3rem;
   display: flex; flex-direction: column; align-items: center;
 }
-.gauge-value { font-family: var(--font-numbers); font-size: 3rem; font-weight: 700; line-height: 1; }
-.gauge-unit { color: var(--muted); font-size: 0.9rem; }
+.gauge-value {
+  font-family: var(--font-heading);
+  font-size: 4.2rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;   /* digits stay the same width while counting */
+}
+.gauge-unit { color: var(--muted); font-size: 1.1rem; font-weight: 600; }
 
-.phase { color: var(--muted); margin: 1rem 0 0; min-height: 1.6em; }
+.phase { color: var(--muted); font-size: 1.15rem; margin: 1.25rem 0 0; min-height: 1.6em; }
 
 /* --- Start button --- */
 .btn-start {
-  margin-top: 1rem;
-  font: 600 1.1rem var(--font-body);
+  margin-top: 1.25rem;
+  font: 700 1.3rem var(--font-heading);
   color: white;
   background: var(--gradient);
   border: 0;
   border-radius: 999px;
-  padding: 0.9rem 2.6rem;
+  padding: 1.1rem 3.4rem;
   cursor: pointer;
-  box-shadow: 0 8px 30px rgb(202 108 230 / 0.25);
-  transition: transform 0.15s ease;
+  box-shadow: 0 10px 40px rgb(202 108 230 / 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.btn-start:hover { transform: translateY(-2px); }
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 14px 50px rgb(202 108 230 / 0.4); }
 .btn-start:focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; }
 
-.data-note { color: var(--muted); font-size: 0.82rem; margin: 0.6rem 0 0; }
+.data-note { color: var(--muted); font-size: 0.95rem; margin: 0.8rem 0 0; }
 
 /* --- Run progress --- */
 .runs {
   list-style: none;
-  display: flex; justify-content: center; gap: 1.5rem;
-  padding: 0; margin: 1.5rem 0 0;
-  color: var(--muted); font-size: 0.85rem;
+  display: flex; justify-content: center; gap: 2rem;
+  padding: 0; margin: 1.75rem 0 0;
+  color: var(--muted); font-size: 1rem; font-weight: 600;
 }
 .runs li::before {
   content: '';
   display: inline-block;
-  width: 10px; height: 10px;
-  margin-right: 0.4rem;
+  width: 12px; height: 12px;
+  margin-right: 0.5rem;
   border-radius: 50%;
-  border: 2px solid var(--line);
+  border: 2px solid var(--muted);
   vertical-align: -1px;
 }
 
@@ -154,53 +179,75 @@ a { color: inherit; }
 .metrics {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin-top: 2.5rem;
+  gap: 1.1rem;
+  margin-top: 3rem;
   text-align: left;
 }
 .metric {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.1rem;
+  padding: 1.4rem 1.5rem;
 }
 .metric h2 {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 1rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--muted);
 }
-.metric-value { font-family: var(--font-numbers); font-size: 2rem; font-weight: 700; margin: 0.3rem 0; }
-.metric-value small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
-.metric-help { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.metric-value {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin: 0.4rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.metric-value small { font-size: 1.05rem; color: var(--muted); font-weight: 600; }
 
 /* =========================================================
    5. CONTENT SECTIONS + FOOTER
    ========================================================= */
 .section {
-  max-width: 1100px;
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 2.5rem 1.25rem;
+  padding: 3.5rem 1.25rem;
   border-top: 1px solid var(--line);
 }
-.section h2 { margin: 0 0 0.5rem; }
-.section p { color: var(--muted); margin: 0; }
+.section h2 { font-size: 2rem; margin: 0 0 0.75rem; }
+.section p { color: var(--muted); font-size: 1.1rem; margin: 0; }
+
+.explain {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+}
+.explain article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+}
+.explain h3 { margin: 0 0 0.4rem; font-size: 1.3rem; }
 
 .site-footer {
-  max-width: 1100px;
-  margin: 2rem auto 0;
-  padding: 1.5rem 1.25rem 2.5rem;
+  max-width: var(--page-width);
+  margin: 1rem auto 0;
+  padding: 2rem 1.25rem 3rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
-.site-footer p { margin: 0.2rem 0; }
+.site-footer p { margin: 0.25rem 0; }
 
 /* =========================================================
    6. PHONES: stack things on small screens
    ========================================================= */
 @media (max-width: 760px) {
-  .metrics { grid-template-columns: repeat(2, 1fr); }
-  .nav a:not(.btn-outline) { display: none; }
+  html { font-size: 16px; }
+  .metrics, .explain { grid-template-columns: 1fr 1fr; }
+  .explain { grid-template-columns: 1fr; }
+  .btn-outline { padding: 0.5rem 1rem; font-size: 0.9rem; }
 }

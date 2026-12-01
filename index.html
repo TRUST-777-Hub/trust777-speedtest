@@ -14,11 +14,11 @@
     <meta name="theme-color" content="#0b0f1f" />
     <link rel="icon" type="image/png" href="/trust777-icon.png" />
 
-    <!-- 3. Fonts: a pixel font for the logo, a clean font for everything else -->
+    <!-- 3. Fonts: Sora for headings and numbers, Plus Jakarta Sans for reading -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -27,25 +27,23 @@
     <!-- ===== HEADER: logo + navigation ===== -->
     <header class="site-header">
       <a class="logo" href="/" aria-label="TRUST777 home">
-        <img src="/trust777-icon.png" alt="" width="36" height="36" />
+        <img src="/trust777-icon.png" alt="" width="44" height="44" />
         <span>TRUST<b>777</b></span>
       </a>
       <nav class="nav">
-        <a href="#learn">Learn</a>
-        <a href="#tips">Windows tips</a>
-        <a class="btn-outline" href="#download">Get the app</a>
+        <a class="btn-outline" href="#download">Get the Windows app</a>
       </nav>
     </header>
 
     <main>
       <!-- ===== TEST PANEL: the heart of the site ===== -->
       <section class="test-panel" aria-labelledby="test-title">
-        <h1 id="test-title">How fast is your internet, really?</h1>
+        <h1 id="test-title">How fast is your internet, <span class="gradient-text">really?</span></h1>
         <p class="subtitle">
           We test 3 times and average the results, then tell you what your speed means in plain English.
         </p>
 
-        <!-- The gauge. Milestone 3 will make the needle move. -->
+        <!-- The gauge. Milestone 3 will make it move. -->
         <div class="gauge">
           <svg viewBox="0 0 200 120" aria-hidden="true">
             <defs>
@@ -65,9 +63,9 @@
 
         <p class="phase" id="phase">Ready when you are</p>
         <button class="btn-start" id="start-btn" type="button">Start test</button>
-        <p class="data-note">Uses about 100–300 MB of data on fast connections.</p>
+        <p class="data-note">Uses about 100 to 300 MB of data on fast connections.</p>
 
-        <!-- Run progress: 3 dots, one per run -->
+        <!-- Run progress: one dot per run -->
         <ol class="runs" aria-label="Test runs">
           <li>Run 1</li>
           <li>Run 2</li>
@@ -78,43 +76,59 @@
         <div class="metrics">
           <article class="metric">
             <h2>Download</h2>
-            <p class="metric-value"><span id="download">–</span> <small>Mbps</small></p>
-            <p class="metric-help">How fast data reaches you. Streaming and browsing depend on it.</p>
+            <p class="metric-value"><span id="download">--</span> <small>Mbps</small></p>
           </article>
           <article class="metric">
             <h2>Upload</h2>
-            <p class="metric-value"><span id="upload">–</span> <small>Mbps</small></p>
-            <p class="metric-help">How fast you send data. Video calls and backups depend on it.</p>
+            <p class="metric-value"><span id="upload">--</span> <small>Mbps</small></p>
           </article>
           <article class="metric">
             <h2>Ping</h2>
-            <p class="metric-value"><span id="ping">–</span> <small>ms</small></p>
-            <p class="metric-help">The delay before anything happens. Gamers feel this as lag.</p>
+            <p class="metric-value"><span id="ping">--</span> <small>ms</small></p>
           </article>
           <article class="metric">
             <h2>Jitter</h2>
-            <p class="metric-value"><span id="jitter">–</span> <small>ms</small></p>
-            <p class="metric-help">How much that delay wobbles. High jitter makes calls choppy.</p>
+            <p class="metric-value"><span id="jitter">--</span> <small>ms</small></p>
           </article>
         </div>
       </section>
 
-      <!-- ===== LEARN: plain-English explanations (great for Google too) ===== -->
-      <section id="learn" class="section">
-        <h2>What are we actually testing?</h2>
-        <p>Full explanations arrive in Milestone 4.</p>
-      </section>
+      <!-- ===== AFTER THE TEST =====
+           "hidden" keeps this out of sight until the test finishes.
+           JavaScript removes "hidden" when the results are ready. -->
+      <div id="after-test" hidden>
+        <section id="learn" class="section">
+          <h2>What your numbers mean</h2>
+          <div class="explain">
+            <article>
+              <h3>Download</h3>
+              <p>How fast data comes to you. Websites, Netflix, YouTube and game downloads all depend on it. Higher is better.</p>
+            </article>
+            <article>
+              <h3>Upload</h3>
+              <p>How fast you send data out. Video calls, sending files and backing up photos depend on it. Higher is better.</p>
+            </article>
+            <article>
+              <h3>Ping</h3>
+              <p>The time a tiny message takes to reach the server and come back. Under 30 ms feels instant. Lower is better.</p>
+            </article>
+            <article>
+              <h3>Jitter</h3>
+              <p>How much your ping jumps around. Under 30 ms keeps calls and games smooth. Lower is better.</p>
+            </article>
+          </div>
+        </section>
 
-      <!-- ===== WINDOWS TIPS ===== -->
-      <section id="tips" class="section">
-        <h2>Safe Windows tips to speed things up</h2>
-        <p>Personalised tips based on your result arrive in Milestone 4.</p>
-      </section>
+        <section id="tips" class="section">
+          <h2>Safe ways to speed things up on Windows</h2>
+          <p>Your personal tips will appear here, based on your result.</p>
+        </section>
+      </div>
 
       <!-- ===== DOWNLOAD THE APP ===== -->
       <section id="download" class="section">
         <h2>TRUST777 for Windows</h2>
-        <p>A small, portable app. Coming in Milestone 6.</p>
+        <p>A small, portable app. No install needed. Coming soon.</p>
       </section>
     </main>
 
