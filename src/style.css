@@ -1,296 +1,206 @@
+/* =========================================================
+   1. BRAND TOKENS
+   Every colour and font lives here once. Change it here and
+   the whole site updates. These are called "CSS variables".
+   ========================================================= */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --blue: #004aad;           /* left side of the logo gradient */
+  --violet: #ca6ce6;         /* right side of the logo gradient */
+  --gradient: linear-gradient(90deg, var(--blue), var(--violet));
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --bg: #0b0f1f;             /* page background: deep navy */
+  --surface: #141a30;        /* cards sit on this */
+  --line: #262e4d;           /* thin borders */
+  --text: #eef1fb;           /* main text */
+  --muted: #9aa3c2;          /* secondary text */
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-logo: 'Silkscreen', 'Consolas', monospace;
+  --font-numbers: 'JetBrains Mono', 'Consolas', monospace;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --radius: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
+/* =========================================================
+   2. BASICS
+   ========================================================= */
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+a { color: inherit; }
+
+/* =========================================================
+   3. HEADER
+   ========================================================= */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-family: var(--font-logo);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+.logo img { border-radius: 8px; }
+.logo b {
+  font-weight: 400;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-p {
+
+.nav { display: flex; align-items: center; gap: 1.25rem; }
+.nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+.nav a:hover { color: var(--text); }
+
+.btn-outline {
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+}
+
+/* =========================================================
+   4. TEST PANEL
+   ========================================================= */
+.test-panel {
+  max-width: 1100px;
+  margin: 1.5rem auto 0;
+  padding: 2.5rem 1.25rem 3rem;
+  text-align: center;
+}
+
+.test-panel h1 {
+  font-size: clamp(1.9rem, 5vw, 3rem);   /* grows with screen size */
+  line-height: 1.15;
   margin: 0;
 }
+.subtitle { color: var(--muted); max-width: 52ch; margin: 0.75rem auto 0; }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* --- Gauge --- */
+.gauge { position: relative; width: min(340px, 100%); margin: 2rem auto 0; }
+.gauge svg { display: block; width: 100%; }
+.gauge-track, .gauge-fill { fill: none; stroke-width: 14; stroke-linecap: round; }
+.gauge-track { stroke: var(--line); }
+.gauge-fill {
+  stroke: url(#brand);
+  stroke-dasharray: 252;      /* length of the arc */
+  stroke-dashoffset: 252;     /* 252 = empty, 0 = full. JS will change this. */
 }
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.gauge-readout {
+  position: absolute;
+  left: 0; right: 0; bottom: 0.2rem;
+  display: flex; flex-direction: column; align-items: center;
 }
+.gauge-value { font-family: var(--font-numbers); font-size: 3rem; font-weight: 700; line-height: 1; }
+.gauge-unit { color: var(--muted); font-size: 0.9rem; }
 
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+.phase { color: var(--muted); margin: 1rem 0 0; min-height: 1.6em; }
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+/* --- Start button --- */
+.btn-start {
+  margin-top: 1rem;
+  font: 600 1.1rem var(--font-body);
+  color: white;
+  background: var(--gradient);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 2.6rem;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgb(202 108 230 / 0.25);
+  transition: transform 0.15s ease;
 }
+.btn-start:hover { transform: translateY(-2px); }
+.btn-start:focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; }
 
-.hero {
-  position: relative;
+.data-note { color: var(--muted); font-size: 0.82rem; margin: 0.6rem 0 0; }
 
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#app {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
+/* --- Run progress --- */
+.runs {
   list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+  display: flex; justify-content: center; gap: 1.5rem;
+  padding: 0; margin: 1.5rem 0 0;
+  color: var(--muted); font-size: 0.85rem;
+}
+.runs li::before {
+  content: '';
+  display: inline-block;
+  width: 10px; height: 10px;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  vertical-align: -1px;
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+/* --- Metric cards --- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+  text-align: left;
 }
+.metric {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+}
+.metric h2 {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.metric-value { font-family: var(--font-numbers); font-size: 2rem; font-weight: 700; margin: 0.3rem 0; }
+.metric-value small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+.metric-help { margin: 0; font-size: 0.88rem; color: var(--muted); }
 
-.ticks {
-  position: relative;
-  width: 100%;
+/* =========================================================
+   5. CONTENT SECTIONS + FOOTER
+   ========================================================= */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.section h2 { margin: 0 0 0.5rem; }
+.section p { color: var(--muted); margin: 0; }
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
+.site-footer {
+  max-width: 1100px;
+  margin: 2rem auto 0;
+  padding: 1.5rem 1.25rem 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.site-footer p { margin: 0.2rem 0; }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+/* =========================================================
+   6. PHONES: stack things on small screens
+   ========================================================= */
+@media (max-width: 760px) {
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .nav a:not(.btn-outline) { display: none; }
 }
