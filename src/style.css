@@ -283,3 +283,97 @@ a { color: inherit; }
   .gauge.testing svg { animation: none; }
   .runs li.active::before { animation: none; }
 }
+/* =========================================================
+   8. MILESTONE 4: rating, activities, Windows tips
+   ========================================================= */
+:root {
+  --slow: #ff6b6b;
+  --mid: #ffb547;
+  --super: #3ddc97;
+}
+
+.verdict-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.9rem !important;
+  font-weight: 600;
+}
+.rating { font-size: clamp(2.6rem, 7vw, 4rem) !important; font-weight: 800; margin: 0.2rem 0 0.4rem !important; }
+.rating-slow { color: var(--slow); }
+.rating-mid { color: var(--mid); }
+.rating-super { color: var(--super); }
+.rating-ultra {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.rating-text { max-width: 40em; }
+
+/* What you can do: a grid of small cards */
+.activities {
+  list-style: none;
+  padding: 0;
+  margin: 1.75rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+.activities li {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+}
+.activities strong { font-family: var(--font-heading); font-size: 1.1rem; }
+.activities small { color: var(--muted); font-size: 0.9rem; }
+.status {
+  justify-self: start;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+.ok .status { color: var(--super); background: rgb(61 220 151 / 0.12); }
+.no .status { color: var(--slow); background: rgb(255 107 107 / 0.12); }
+
+/* Windows tips: a numbered list of cards */
+.tips {
+  list-style: none;
+  counter-reset: tip;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+.tips li {
+  counter-increment: tip;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem 1.25rem 4.25rem;
+}
+.tips li::before {
+  content: counter(tip);
+  position: absolute;
+  left: 1.4rem;
+  top: 1.25rem;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: white;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+.tips h3 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+.tips p { margin: 0.3rem 0 0 !important; }
+.tips .how { color: var(--text) !important; }
