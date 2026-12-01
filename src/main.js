@@ -3,6 +3,7 @@
 import './style.css'
 import { runOneTest } from './speedtest.js'
 import { combineRuns } from './results.js'
+import { rate, activities, tips } from './insights.js'
 
 const TOTAL_RUNS = 3
 
@@ -21,6 +22,12 @@ const fields = {
   jitter: document.querySelector('#jitter'),
 }
 
+// The rating box goes at the top of the "after the test" area.
+// We create it here with JavaScript, so index.html doesn't need to change.
+afterTest.insertAdjacentHTML('afterbegin', '<section id="verdict" class="section"></section>')
+const verdict = document.querySelector('#verdict')
+const tipsSection = document.querySelector('#tips')
+
 // Friendly text for each phase the engine reports.
 const PHASE_TEXT = {
   latency: 'measuring ping and jitter',
@@ -38,13 +45,80 @@ function showNumbers(numbers) {
   }
 }
 
-// Moves the gauge. The arc is 252 units long: 252 = empty, 0 = full.
+// ----- The gauge -----
+// More colours: we replace the 2-colour gradient with 4 colours, from blue to pink.
+document.querySelector('#brand').innerHTML = `
+  <stop offset="0" stop-color="#2f6bff" />
+  <stop offset="0.35" stop-color="#00c2ff" />
+  <stop offset="0.7" stop-color="#ca6ce6" />
+  <stop offset="1" stop-color="#ff5fa2" />`
+
+const gauge = document.querySelector('.gauge')
+const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+let gaugeTarget = 0   // the speed we want to show
+let gaugeShown = 0    // the speed currently drawn (it chases the target)
+
+// Draws the arc and the number. The arc is 252 units long: 252 = empty, 0 = full.
 // We use a "log scale" so 10, 100 and 1000 Mbps are spread evenly.
 // Otherwise everything under 100 Mbps would barely move the needle.
-function setGauge(mbps) {
+function drawGauge(mbps) {
   const fraction = Math.min(Math.log10(1 + mbps) / Math.log10(1001), 1)
   gaugeFill.style.strokeDashoffset = 252 * (1 - fraction)
   liveSpeed.textContent = show(mbps)
+}
+
+// The animation loop. The browser calls it about 60 times a second.
+// Each time, the shown speed moves 25% of the way to the target,
+// which looks fast and smooth instead of jumpy.
+function animateGauge() {
+  gaugeShown += (gaugeTarget - gaugeShown) * (calmMotion ? 1 : 0.25)
+  drawGauge(gaugeShown)
+  requestAnimationFrame(animateGauge)
+}
+requestAnimationFrame(animateGauge)
+
+// Other code just sets the target; the loop does the drawing.
+function setGauge(mbps) {
+  gaugeTarget = mbps
+}
+
+// Fills in the rating, the activity list and the Windows tips.
+// The `...${}...` strings are "template literals": text with values dropped in.
+function showInsights(result) {
+  const rating = rate(result.download)
+
+  verdict.innerHTML = `
+    <p class="verdict-label">Your connection is</p>
+    <h2 class="rating rating-${rating.tone}">${rating.label}</h2>
+    <p class="rating-text">${rating.text}</p>
+    <ul class="activities">
+      ${activities(result)
+        .map(
+          (a) => `
+        <li class="${a.ok ? 'ok' : 'no'}">
+          <span class="status">${a.ok ? 'Good' : 'Struggles'}</span>
+          <strong>${a.name}</strong>
+          <small>Needs ${a.need}</small>
+        </li>`,
+        )
+        .join('')}
+    </ul>`
+
+  tipsSection.innerHTML = `
+    <h2>Safe ways to speed things up on Windows</h2>
+    <p>Picked for your result. Every change can be switched back at any time.</p>
+    <ol class="tips">
+      ${tips(result)
+        .map(
+          (t) => `
+        <li>
+          <h3>${t.title}</h3>
+          <p>${t.why}</p>
+          <p class="how"><b>How:</b> ${t.steps}</p>
+        </li>`,
+        )
+        .join('')}
+    </ol>`
 }
 
 // Colours the run dots: done, running now, or waiting.
@@ -63,16 +137,17 @@ startButton.addEventListener('click', async () => {
   runSummary.textContent = ''
   showNumbers({})
   setGauge(0)
+  gauge.classList.add('testing')   // switches on the colour glow
 
   // 2. Run the test 3 times in a row, keeping every result.
   const runs = []
   for (let i = 0; i < TOTAL_RUNS; i++) {
     setRunDots(i)
 
-    const run = await runOneTest((phase, numbers) => {
+    const run = await runOneTest((phase, numbers, liveMbps) => {
       phaseText.textContent = `Run ${i + 1} of ${TOTAL_RUNS}: ${PHASE_TEXT[phase] ?? 'testing'}...`
       showNumbers(numbers)
-      setGauge(phase === 'upload' ? numbers.upload : numbers.download)
+      setGauge(liveMbps)
     })
 
     // If nothing could be measured, the test server was unreachable.
@@ -80,6 +155,7 @@ startButton.addEventListener('click', async () => {
       phaseText.textContent = "We couldn't reach the test server. Check your connection and try again."
       setRunDots(-1)
       setGauge(0)
+      gauge.classList.remove('testing')
       startButton.disabled = false
       startButton.textContent = 'Try again'
       return
@@ -93,6 +169,7 @@ startButton.addEventListener('click', async () => {
   const final = combineRuns(runs)
   console.log('TRUST777 final result:', final)
   setRunDots(TOTAL_RUNS)
+  gauge.classList.remove('testing')
   showNumbers(final)
   setGauge(final.download)
 
@@ -104,6 +181,7 @@ startButton.addEventListener('click', async () => {
     ? 'All 3 runs agreed. Your result is reliable.'
     : 'Your speed changed a lot between runs. Another device or Wi-Fi interference may be using your connection.'
 
+  showInsights(final)
   afterTest.hidden = false
   startButton.disabled = false
   startButton.textContent = 'Test again'
