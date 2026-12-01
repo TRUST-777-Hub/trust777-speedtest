@@ -1,0 +1,7 @@
+{
+  "name": "trust777-speedtest",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
