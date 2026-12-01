@@ -1,0 +1,50 @@
+# Builds the TRUST777 Windows app on GitHub's own Windows PC.
+# It runs every time you push a version tag, like v1.0.0.
+name: Build Windows app
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write   # lets it create the Release page
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install website packages
+        run: npm install --force
+
+      - name: Install the Tauri tool
+        run: npm install --force --no-save @tauri-apps/cli@2
+
+      - name: Make app icons from the logo
+        run: npx tauri icon public/trust777-icon.png
+
+      - name: Build the app and create a draft Release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tauriScript: npx tauri
+          tagName: ${{ github.ref_name }}
+          releaseName: TRUST777 Speed Test ${{ github.ref_name }}
+          releaseBody: 'Free internet speed test for Windows. Download the Setup file to install, or the Portable file to run without installing.'
+          releaseDraft: true
+
+      - name: Add the portable version (no install needed)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp src-tauri/target/release/trust777-speedtest.exe TRUST777-Portable.exe
+          gh release upload "${{ github.ref_name }}" TRUST777-Portable.exe --clobber
