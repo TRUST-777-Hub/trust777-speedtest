@@ -1,0 +1,20 @@
+[package]
+name = "trust777-speedtest"
+version = "1.0.0"
+description = "TRUST777 Speed Test for Windows"
+authors = ["TRUST777"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+# Makes the finished .exe as small as possible
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
