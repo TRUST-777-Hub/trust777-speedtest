@@ -43,6 +43,11 @@
     </script>
     <link rel="icon" type="image/png" href="/trust777-icon.png" />
 
+    <!-- Phone app: lets Android and iPhone install TRUST777 to the home screen -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="TRUST777" />
+
     <!-- 3. Fonts: Sora for headings and numbers, Plus Jakarta Sans for reading -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,7 +65,7 @@
         <span>TRUST<b>777</b></span>
       </a>
       <nav class="nav">
-        <a class="btn-outline" href="#get-app">Get the Windows app</a>
+        <a class="btn-outline" href="#get-app">Get the app</a>
       </nav>
     </header>
 
@@ -158,12 +163,30 @@
 
       <!-- ===== DOWNLOAD THE APP ===== -->
       <section id="get-app" class="section app-download">
-        <h2>TRUST777 for Windows</h2>
-        <p>The same speed test in its own window. Just 3 MB, nothing to install: download it and double-click.</p>
-        <a class="btn-start btn-link" href="https://github.com/TRUST-777-Hub/trust777-speedtest/releases/latest/download/TRUST777-Portable.exe">Download for Windows</a>
-        <p class="data-note">Windows 10 and 11, 64-bit. Free and open source.
-          <a href="https://github.com/TRUST-777-Hub/trust777-speedtest/releases/latest">All versions and the installer</a></p>
-        <p class="data-note">New apps are not yet known to Windows, so it may show "Windows protected your PC". Click More info, then Run anyway.</p>
+        <h2>Get the TRUST777 app</h2>
+        <p>The same speed test, one tap away. Free, with no ads and no sign-up.</p>
+        <div class="app-cards">
+          <div class="app-card">
+            <h3>Windows</h3>
+            <p>Opens in its own window. Just 3 MB: download it and double-click.</p>
+            <a class="btn-start btn-link" href="https://github.com/TRUST-777-Hub/trust777-speedtest/releases/latest/download/TRUST777-Portable.exe">Download for Windows</a>
+            <p class="data-note">Windows 10 and 11, 64-bit.
+              <a href="https://github.com/TRUST-777-Hub/trust777-speedtest/releases/latest">All versions</a></p>
+            <p class="data-note">New apps are not yet known to Windows, so it may show "Windows protected your PC". Click More info, then Run anyway.</p>
+          </div>
+          <div class="app-card" id="android-app">
+            <h3>Android</h3>
+            <p>Adds TRUST777 to your home screen and opens full screen, like any app. Under 1 MB.</p>
+            <button class="btn-start btn-link" id="install-btn" type="button">Install on Android</button>
+            <ol class="install-help" id="install-help" hidden>
+              <li>Open this page in Chrome on your phone.</li>
+              <li>Tap the three-dot menu at the top right.</li>
+              <li>Tap Install app (or Add to Home screen).</li>
+              <li>On iPhone, use Safari: tap Share, then Add to Home Screen.</li>
+            </ol>
+            <p class="data-note">Works on Android 8 and newer. Also works on iPhone.</p>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -173,5 +196,6 @@
     </footer>
 
     <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/pwa.js"></script>
   </body>
 </html>
