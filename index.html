@@ -9,7 +9,7 @@
     <title>TRUST777 Speed Test – Free Internet Speed Tester, Explained Simply</title>
     <meta
       name="description"
-      content="Test your download, upload, ping and jitter for free. TRUST777 runs 3 tests for an accurate result and explains what your speed means in plain English."
+      content="Test your download, upload, ping and jitter for free. TRUST777 runs 2 tests for an accurate result and explains what your speed means in plain English."
     />
     <meta name="theme-color" content="#0b0f1f" />
     <!-- Proves to Google Search Console that TRUST777 owns this site. Keep it forever. -->
@@ -22,7 +22,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TRUST777" />
     <meta property="og:title" content="TRUST777 Speed Test: how fast is your internet, really?" />
-    <meta property="og:description" content="Free speed test that runs 3 times for an accurate result and explains your download, upload, ping and jitter in plain English." />
+    <meta property="og:description" content="Free speed test that runs twice for an accurate result and explains your download, upload, ping and jitter in plain English." />
     <meta property="og:url" content="https://trust777-speedtest.trust7.workers.dev/" />
     <meta property="og:image" content="https://trust777-speedtest.trust7.workers.dev/trust777-icon.png" />
     <meta name="twitter:card" content="summary" />
@@ -36,7 +36,7 @@
         "url": "https://trust777-speedtest.trust7.workers.dev/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Windows, macOS, Android, iOS, Linux",
-        "description": "Free internet speed test that measures download, upload, ping and jitter three times and explains the result in plain English.",
+        "description": "Free internet speed test that measures download, upload, ping and jitter twice and explains the result in plain English.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "publisher": { "@type": "Organization", "name": "TRUST777" }
       }
@@ -74,7 +74,7 @@
       <section class="test-panel" aria-labelledby="test-title">
         <h1 id="test-title">How fast is your internet, <span class="gradient-text">really?</span></h1>
         <p class="subtitle">
-          We test 3 times and average the results, then tell you what your speed means in plain English.
+          We test twice and average the results, then tell you what your speed means in plain English.
         </p>
 
         <!-- The gauge. main.js moves it as speeds come in. -->
@@ -97,14 +97,13 @@
 
         <p class="phase" id="phase">Ready when you are</p>
         <button class="btn-start" id="start-btn" type="button">Start test</button>
-        <p class="data-note">Runs 3 tests in a row. Uses about 100 to 400 MB of data on fast connections.</p>
+        <p class="data-note">Takes about a minute. Uses about 50 to 300 MB of data on fast connections.</p>
         <p id="site-stats" class="site-stats" aria-live="polite"></p>
 
         <!-- Run progress: one dot per run -->
         <ol class="runs" aria-label="Test runs">
           <li>Run 1</li>
           <li>Run 2</li>
-          <li>Run 3</li>
         </ol>
         <p class="run-summary" id="run-summary"></p>
 

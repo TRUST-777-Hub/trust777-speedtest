@@ -1,4 +1,4 @@
-// results.js: turns 3 separate runs into 1 trustworthy answer.
+// results.js: turns 2 separate runs into 1 trustworthy answer.
 // Pure maths, no page code, so it's easy to check on its own.
 
 // The average: add everything up, divide by how many there are.
@@ -26,7 +26,8 @@ export function combineRuns(runs) {
   }
 
   // Stability check: if any run's download is more than 30% away from
-  // the middle run, the connection was jumping around during the test.
+  // the middle value, the connection was jumping around during the test.
+  // (With 2 runs, the middle value is simply the average of the two.)
   const middleDownload = median(pick('download'))
   result.stable = runs.every(
     (run) => Math.abs(run.download - middleDownload) <= middleDownload * 0.3,

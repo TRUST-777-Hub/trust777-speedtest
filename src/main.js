@@ -8,7 +8,7 @@ import { countVisit, countTest } from './stats.js'
 
 countVisit()   // this page load counts as 1 visit
 
-const TOTAL_RUNS = 3
+const TOTAL_RUNS = 2
 
 // Find the parts of the page we want to control, using their ids.
 const startButton = document.querySelector('#start-btn')
@@ -166,7 +166,7 @@ startButton.addEventListener('click', async () => {
   setGauge(0)
   gauge.classList.add('testing')   // switches on the colour glow
 
-  // 2. Run the test 3 times in a row, keeping every result.
+  // 2. Run the test twice in a row, keeping every result.
   const runs = []
   for (let i = 0; i < TOTAL_RUNS; i++) {
     setRunDots(i)
@@ -192,7 +192,7 @@ startButton.addEventListener('click', async () => {
     console.log(`TRUST777 run ${i + 1}:`, run)
   }
 
-  // 3. Combine the 3 runs into one answer and show it.
+  // 3. Combine the 2 runs into one answer and show it.
   const final = combineRuns(runs)
   console.log('TRUST777 final result:', final)
   setRunDots(TOTAL_RUNS)
@@ -205,7 +205,7 @@ startButton.addEventListener('click', async () => {
     .join('   ·   ')
 
   phaseText.textContent = final.stable
-    ? 'All 3 runs agreed. Your result is reliable.'
+    ? 'Both runs agreed. Your result is reliable.'
     : 'Your speed changed a lot between runs. Another device or Wi-Fi interference may be using your connection.'
 
   showInsights(final)

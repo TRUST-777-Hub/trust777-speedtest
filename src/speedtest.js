@@ -8,18 +8,19 @@ import SpeedTest from '@cloudflare/speedtest'
 // It starts with tiny files and moves to bigger ones until each request
 // takes about a second. That way slow and fast connections both get an accurate
 // number, without wasting data. We stop at 25 MB files to keep data use sensible.
+// Fewer repeats per size keeps one run to about 30 seconds.
 const MEASUREMENTS = [
   { type: 'latency', numPackets: 1 },                              // quick first ping
   { type: 'download', bytes: 1e5, count: 1, bypassMinDuration: true }, // quick first download guess
   { type: 'latency', numPackets: 20 },                             // 20 pings for ping and jitter
-  { type: 'download', bytes: 1e5, count: 9 },                      // 100 KB files
-  { type: 'download', bytes: 1e6, count: 8 },                      // 1 MB files
-  { type: 'upload', bytes: 1e5, count: 8 },
-  { type: 'upload', bytes: 1e6, count: 6 },
-  { type: 'download', bytes: 1e7, count: 6 },                      // 10 MB files
-  { type: 'upload', bytes: 1e7, count: 4 },
-  { type: 'download', bytes: 2.5e7, count: 3 },                    // 25 MB files, fast lines only
-  { type: 'upload', bytes: 2.5e7, count: 3 },
+  { type: 'download', bytes: 1e5, count: 6 },                      // 100 KB files
+  { type: 'download', bytes: 1e6, count: 6 },                      // 1 MB files
+  { type: 'upload', bytes: 1e5, count: 6 },
+  { type: 'upload', bytes: 1e6, count: 4 },
+  { type: 'download', bytes: 1e7, count: 4 },                      // 10 MB files
+  { type: 'upload', bytes: 1e7, count: 3 },
+  { type: 'download', bytes: 2.5e7, count: 2 },                    // 25 MB files, fast lines only
+  { type: 'upload', bytes: 2.5e7, count: 2 },
 ]
 
 // How often we send live numbers to the page (in milliseconds).
