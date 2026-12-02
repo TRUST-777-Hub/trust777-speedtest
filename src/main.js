@@ -117,7 +117,7 @@ function showInsights(result) {
             <span class="status">${a.label}</span>
           </div>
           <p class="activity-note">${a.note}</p>
-          <small>Needs ${a.need}</small>
+          <small>Needs ${a.need}<br />You: ${a.you}</small>
         </li>`,
         )
         .join('')}

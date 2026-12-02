@@ -23,6 +23,9 @@ export function combineRuns(runs) {
     upload: average(pick('upload')),
     ping: median(pick('ping')),
     jitter: median(pick('jitter')),
+    // The slowest run: streaming buffers at your worst moment, so insights.js uses these.
+    slowestDownload: Math.min(...pick('download')),
+    slowestUpload: Math.min(...pick('upload')),
   }
 
   // Stability check: if any run's download is more than 30% away from

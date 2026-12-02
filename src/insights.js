@@ -1,6 +1,6 @@
 // insights.js: turns numbers into plain-English advice.
 // 1. An overall rating (7 levels, from Very Slow to Ultra Fast)
-// 2. A 5-level score for each activity (streaming, gaming, calls...)
+// 2. A 5-level score for each activity (streaming, gaming, calls...), strict and realistic
 // 3. Safe Windows tips that match the result
 // All the rules live in simple tables, so they're easy to read and change.
 
@@ -36,11 +36,11 @@ const RATINGS = [
   },
   {
     min: 40, label: 'Good', tone: 'mid',
-    text: 'Solid for a small household. 4K streaming works well, but several heavy users at once may slow each other down.',
+    text: 'Solid for one or two people. HD streaming is smooth and one 4K stream can work, but several heavy users at once will slow each other down.',
   },
   {
     min: 15, label: 'Fair', tone: 'mid',
-    text: 'Fine for one or two people doing everyday things. HD streaming works, 4K and big downloads will feel slow.',
+    text: 'Fine for everyday browsing and one HD stream. 4K, cloud gaming and big downloads will struggle.',
   },
   {
     min: 5, label: 'Slow', tone: 'slow',
@@ -59,11 +59,27 @@ export function rate(download) {
 // ---------- 2. Activities: what can you do with this connection? ----------
 // level(r) returns 0 to 4. notes[level] is the conclusion shown for that level.
 // Some notes are functions, so they can include real numbers from your test.
+//
+// To be honest rather than flattering, the scores follow 3 rules:
+// 1. Streaming and big jobs use your SLOWEST run, not the average,
+//    because a video buffers at your worst moment, not your average one.
+// 2. Each activity checks everything it depends on (speed, ping AND jitter)
+//    and takes the weakest of them.
+// 3. If the two runs disagreed a lot (unstable line), nothing can be
+//    better than Good, because the next minute may be slower.
+// The speeds needed are set with headroom for real homes, where phones,
+// updates and other people share the same connection.
+
+// Your slowest run (falls back to the average for older results).
+const steadyDown = (r) => r.slowestDownload ?? r.download
+const steadyUp = (r) => r.slowestUpload ?? r.upload
+
 const ACTIVITIES = [
   {
     name: 'Browsing and email',
-    need: '3 Mbps down',
-    level: (r) => higher(r.download, [1, 3, 10, 25]),
+    need: '10 Mbps down, ping under 100 ms',
+    you: (r) => `${round(r.download)} Mbps, ${round(r.ping)} ms ping`,
+    level: (r) => Math.min(higher(r.download, [2, 10, 25, 100]), lower(r.ping, [200, 100, 50, 20])),
     notes: [
       'Pages load slowly and images may time out.',
       'Works, but heavy pages take a few seconds.',
@@ -74,32 +90,36 @@ const ACTIVITIES = [
   },
   {
     name: 'HD streaming',
-    need: '5 Mbps per stream',
-    level: (r) => higher(r.download, [3, 5, 10, 25]),
+    need: '8 Mbps per HD stream, 10 to be safe',
+    you: (r) => `${round(steadyDown(r))} Mbps on your slowest run`,
+    level: (r) => Math.min(higher(steadyDown(r), [5, 15, 40, 100]), lower(r.jitter, [100, 50, 30, 15])),
     notes: [
-      'HD will keep buffering. Expect lower quality.',
-      'One HD stream, with the odd pause.',
-      (r) => `About ${Math.floor(r.download / 5)} HD streams at once.`,
-      (r) => `About ${Math.floor(r.download / 5)} HD streams at once, smoothly.`,
-      'HD on every screen in the house.',
+      'HD will keep buffering. Expect 480p or 720p.',
+      'One HD stream, but quality may drop at busy times.',
+      (r) => `About ${Math.max(1, Math.floor(steadyDown(r) / 10))} HD streams at once, if little else is running.`,
+      (r) => `About ${Math.floor(steadyDown(r) / 10)} HD streams at once, smoothly.`,
+      'HD on every screen in the house, with room to spare.',
     ],
   },
   {
     name: '4K streaming',
-    need: '25 Mbps per stream',
-    level: (r) => higher(r.download, [10, 25, 40, 80]),
+    need: '25 Mbps per 4K stream, 50+ to be safe',
+    you: (r) => `${round(steadyDown(r))} Mbps on your slowest run`,
+    level: (r) => Math.min(higher(steadyDown(r), [15, 40, 100, 250]), lower(r.jitter, [100, 50, 30, 15])),
     notes: [
       '4K will buffer. Stick to HD.',
-      '4K may drop to HD at busy times.',
-      'One 4K stream plays smoothly.',
-      (r) => `About ${Math.floor(r.download / 25)} 4K streams at once.`,
-      (r) => `About ${Math.floor(r.download / 25)} 4K streams at once, with room to spare.`,
+      '4K may work on YouTube, but Netflix and others will often drop to HD.',
+      'One 4K stream, as long as nobody else is downloading.',
+      (r) => `About ${Math.floor(steadyDown(r) / 40)} 4K streams at once.`,
+      (r) => `About ${Math.floor(steadyDown(r) / 40)} 4K streams at once, with room to spare.`,
     ],
   },
   {
     name: 'Video calls',
-    need: '3 Mbps up, jitter under 30 ms',
-    level: (r) => Math.min(higher(r.upload, [1, 3, 6, 15]), lower(r.jitter, [50, 30, 15, 5])),
+    need: '5 Mbps up, jitter under 25 ms',
+    you: (r) => `${round(steadyUp(r))} Mbps up, ${round(r.jitter)} ms jitter`,
+    level: (r) =>
+      Math.min(higher(steadyUp(r), [1.5, 5, 10, 25]), lower(r.jitter, [50, 25, 12, 6]), lower(r.ping, [250, 150, 80, 40])),
     notes: [
       'Calls will freeze or drop. Try audio only.',
       'Calls work, but video may freeze now and then.',
@@ -110,24 +130,27 @@ const ACTIVITIES = [
   },
   {
     name: 'Online gaming',
-    need: 'Ping under 50 ms, jitter under 30 ms',
-    level: (r) => Math.min(lower(r.ping, [100, 60, 35, 15]), lower(r.jitter, [50, 30, 15, 5])),
+    need: 'ping under 40 ms, jitter under 10 ms',
+    you: (r) => `${round(r.ping)} ms ping, ${round(r.jitter)} ms jitter`,
+    level: (r) => Math.min(lower(r.ping, [100, 60, 40, 20]), lower(r.jitter, [40, 20, 10, 4])),
     notes: [
       (r) => `Noticeable lag (${round(r.ping)} ms ping). Fast games will feel unfair.`,
-      'Playable for casual games, but you may feel delay.',
-      'Good for most online games.',
+      'Playable for casual games, but you will feel delay.',
+      'Fine for most online games.',
       'Great for competitive games.',
       (r) => `Pro-level response (${round(r.ping)} ms ping).`,
     ],
   },
   {
     name: 'Cloud gaming',
-    need: '35 Mbps down, ping under 40 ms',
-    level: (r) => Math.min(higher(r.download, [15, 25, 35, 75]), lower(r.ping, [80, 50, 40, 20])),
+    need: '50 Mbps down, ping under 30 ms',
+    you: (r) => `${round(steadyDown(r))} Mbps, ${round(r.ping)} ms ping`,
+    level: (r) =>
+      Math.min(higher(steadyDown(r), [20, 40, 75, 150]), lower(r.ping, [80, 50, 30, 15]), lower(r.jitter, [30, 15, 8, 4])),
     notes: [
       'Services like Xbox Cloud or GeForce Now will stutter.',
-      'Playable at lower quality, with some delay.',
-      'Smooth 1080p cloud gaming.',
+      'Playable at lower quality, with noticeable delay.',
+      'Smooth 1080p cloud gaming, with a little delay.',
       'Sharp, responsive cloud gaming.',
       'Cloud gaming at the highest quality.',
     ],
@@ -135,10 +158,11 @@ const ACTIVITIES = [
   {
     name: 'Uploading big files',
     need: '20 Mbps up',
-    level: (r) => higher(r.upload, [3, 10, 25, 75]),
+    you: (r) => `${round(steadyUp(r))} Mbps up`,
+    level: (r) => higher(steadyUp(r), [5, 20, 50, 150]),
     // 1 GB = 8,000 megabits. Divide by upload speed to get seconds.
     notes: [1, 2, 3, 4, 5].map(() => (r) => {
-      const minutes = 8000 / Math.max(r.upload, 0.1) / 60
+      const minutes = 8000 / Math.max(steadyUp(r), 0.1) / 60
       return minutes >= 1
         ? `A 1 GB video uploads in about ${Math.round(minutes)} min.`
         : `A 1 GB video uploads in under a minute.`
@@ -146,8 +170,9 @@ const ACTIVITIES = [
   },
   {
     name: 'A busy household',
-    need: '100 Mbps down',
-    level: (r) => higher(r.download, [25, 50, 100, 300]),
+    need: '250 Mbps down, 25 Mbps up',
+    you: (r) => `${round(steadyDown(r))} down, ${round(steadyUp(r))} up`,
+    level: (r) => Math.min(higher(steadyDown(r), [50, 100, 250, 600]), higher(steadyUp(r), [5, 10, 25, 75])),
     notes: [
       'Best for one person at a time.',
       'Two or three light users at once.',
@@ -160,11 +185,13 @@ const ACTIVITIES = [
 
 export function activities(result) {
   return ACTIVITIES.map((activity) => {
-    const level = activity.level(result)
+    let level = activity.level(result)
+    if (result.stable === false) level = Math.min(level, 2)   // rule 3: unstable caps at Good
     const note = activity.notes[level]
     return {
       name: activity.name,
       need: activity.need,
+      you: activity.you(result),             // your own numbers, e.g. "62 Mbps on your slowest run"
       level,                                 // 0 to 4
       label: LEVELS[level],                  // "Poor" to "Excellent"
       note: typeof note === 'function' ? note(result) : note,
