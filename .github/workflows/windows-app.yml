@@ -48,3 +48,36 @@ jobs:
         run: |
           cp src-tauri/target/release/trust777-speedtest.exe TRUST777-Portable.exe
           gh release upload "${{ github.ref_name }}" TRUST777-Portable.exe --clobber
+
+      # ---------- Microsoft Store package ----------
+      # Packs the same app into an .msix file for the Microsoft Store.
+      # Microsoft signs it when you submit it, so Windows trusts it fully.
+      - name: Build the Microsoft Store package (MSIX)
+        shell: pwsh
+        run: |
+          # Store versions have 4 parts and must end in .0, so v1.2.0 becomes 1.2.0.0
+          $version = "${{ github.ref_name }}".TrimStart('v') + '.0'
+
+          # Put everything the package needs into one folder
+          $pkg = 'msix-build'
+          New-Item -ItemType Directory -Force "$pkg/Assets" | Out-Null
+          Copy-Item src-tauri/target/release/trust777-speedtest.exe "$pkg/TRUST777.exe"
+          foreach ($logo in 'StoreLogo.png', 'Square44x44Logo.png', 'Square150x150Logo.png') {
+            Copy-Item "src-tauri/icons/$logo" "$pkg/Assets/$logo"
+          }
+          (Get-Content src-tauri/msix/AppxManifest.xml -Raw).Replace('__VERSION__', $version) |
+            Set-Content "$pkg/AppxManifest.xml" -Encoding utf8
+
+          # makeappx.exe comes with the Windows SDK on GitHub's Windows machines
+          $makeappx = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makeappx.exe' |
+            Sort-Object FullName | Select-Object -Last 1
+          & $makeappx.FullName pack /d $pkg /p "TRUST777-Store-$version.msix" /o
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # The .msix is NOT added to the public release (people can't install it directly).
+      # Download it from this run's page, under "Artifacts", and upload it in Partner Center.
+      - name: Save the Store package for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: microsoft-store-package
+          path: TRUST777-Store-*.msix
