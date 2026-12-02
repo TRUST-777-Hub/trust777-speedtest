@@ -60,7 +60,7 @@ a { color: inherit; }
   flex-wrap: wrap;
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: 1.25rem 1.25rem;
+  padding: 0.9rem 1.25rem;
 }
 
 .logo {
@@ -96,26 +96,26 @@ a { color: inherit; }
    ========================================================= */
 .test-panel {
   max-width: var(--page-width);
-  margin: 1.5rem auto 0;
-  padding: 2.5rem 1.25rem 3.5rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2rem;
   text-align: center;
 }
 
 .test-panel h1 {
-  font-size: clamp(2.4rem, 6vw, 4rem);   /* grows with screen size */
+  font-size: clamp(2.1rem, 5vw, 3.2rem);   /* grows with screen size */
   font-weight: 800;
   line-height: 1.08;
   margin: 0;
 }
 .subtitle {
   color: var(--muted);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   max-width: 34em;
-  margin: 1rem auto 0;
+  margin: 0.6rem auto 0;
 }
 
 /* --- Gauge --- */
-.gauge { position: relative; width: min(440px, 100%); margin: 2.5rem auto 0; }
+.gauge { position: relative; width: min(360px, 100%); margin: 1.25rem auto 0; }
 .gauge svg { display: block; width: 100%; }
 .gauge-track, .gauge-fill { fill: none; stroke-width: 14; stroke-linecap: round; }
 .gauge-track { stroke: var(--line); }
@@ -131,24 +131,24 @@ a { color: inherit; }
 }
 .gauge-value {
   font-family: var(--font-heading);
-  font-size: 4.2rem;
+  font-size: 3.6rem;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;   /* digits stay the same width while counting */
 }
 .gauge-unit { color: var(--muted); font-size: 1.1rem; font-weight: 600; }
 
-.phase { color: var(--muted); font-size: 1.15rem; margin: 1.25rem 0 0; min-height: 1.6em; }
+.phase { color: var(--muted); font-size: 1.1rem; margin: 0.75rem 0 0; min-height: 1.6em; }
 
 /* --- Start button --- */
 .btn-start {
-  margin-top: 1.25rem;
-  font: 700 1.3rem var(--font-heading);
+  margin-top: 0.75rem;
+  font: 700 1.25rem var(--font-heading);
   color: white;
   background: var(--gradient);
   border: 0;
   border-radius: 999px;
-  padding: 1.1rem 3.4rem;
+  padding: 1rem 3.2rem;
   cursor: pointer;
   box-shadow: 0 10px 40px rgb(202 108 230 / 0.3);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -162,7 +162,7 @@ a { color: inherit; }
 .runs {
   list-style: none;
   display: flex; justify-content: center; gap: 2rem;
-  padding: 0; margin: 1.75rem 0 0;
+  padding: 0; margin: 1rem 0 0;
   color: var(--muted); font-size: 1rem; font-weight: 600;
 }
 .runs li::before {
@@ -179,15 +179,15 @@ a { color: inherit; }
 .metrics {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.1rem;
-  margin-top: 3rem;
+  gap: 1rem;
+  margin-top: 1.5rem;
   text-align: left;
 }
 .metric {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.4rem 1.5rem;
+  padding: 1rem 1.25rem;
 }
 .metric h2 {
   margin: 0;
@@ -199,9 +199,9 @@ a { color: inherit; }
 }
 .metric-value {
   font-family: var(--font-heading);
-  font-size: 2.6rem;
+  font-size: 2.2rem;
   font-weight: 700;
-  margin: 0.4rem 0 0;
+  margin: 0.2rem 0 0;
   font-variant-numeric: tabular-nums;
 }
 .metric-value small { font-size: 1.05rem; color: var(--muted); font-weight: 600; }
@@ -212,30 +212,31 @@ a { color: inherit; }
 .section {
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: 3.5rem 1.25rem;
+  padding: 2rem 1.25rem;
   border-top: 1px solid var(--line);
 }
-.section h2 { font-size: 2rem; margin: 0 0 0.75rem; }
-.section p { color: var(--muted); font-size: 1.1rem; margin: 0; }
+.section h2 { font-size: 1.6rem; margin: 0 0 0.5rem; }
+.section p { color: var(--muted); font-size: 1.05rem; margin: 0; }
 
 .explain {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.1rem;
-  margin-top: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
 }
 .explain article {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.4rem 1.5rem;
+  padding: 1.1rem 1.25rem;
 }
-.explain h3 { margin: 0 0 0.4rem; font-size: 1.3rem; }
+.explain h3 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.explain p { font-size: 0.95rem; }
 
 .site-footer {
   max-width: var(--page-width);
-  margin: 1rem auto 0;
-  padding: 2rem 1.25rem 3rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.95rem;
@@ -248,11 +249,12 @@ a { color: inherit; }
 @media (max-width: 760px) {
   html { font-size: 16px; }
   .metrics, .explain { grid-template-columns: 1fr 1fr; }
-  .explain { grid-template-columns: 1fr; }
   .btn-outline { padding: 0.5rem 1rem; font-size: 0.9rem; }
 }
+
 /* Button while a test is running */
 .btn-start:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
 /* =========================================================
    7. MILESTONE 3: moving gauge, run dots, run summary
    ========================================================= */
@@ -283,6 +285,7 @@ a { color: inherit; }
   .gauge.testing svg { animation: none; }
   .runs li.active::before { animation: none; }
 }
+
 /* =========================================================
    8. MILESTONE 4: rating, activities, Windows tips
    ========================================================= */
@@ -298,7 +301,7 @@ a { color: inherit; }
   font-size: 0.9rem !important;
   font-weight: 600;
 }
-.rating { font-size: clamp(2.6rem, 7vw, 4rem) !important; font-weight: 800; margin: 0.2rem 0 0.4rem !important; }
+.rating { font-size: clamp(2.2rem, 6vw, 3.2rem) !important; font-weight: 800; margin: 0 !important; line-height: 1.1; }
 .rating-slow { color: var(--slow); }
 .rating-mid { color: var(--mid); }
 .rating-super { color: var(--super); }
@@ -309,14 +312,15 @@ a { color: inherit; }
   color: transparent;
 }
 .rating-text { max-width: 40em; }
+.rating-summary { color: var(--text) !important; font-weight: 600; margin-top: 0.4rem !important; }
 
 /* What you can do: a grid of small cards */
 .activities {
   list-style: none;
   padding: 0;
-  margin: 1.75rem 0 0;
+  margin: 1.25rem 0 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 1rem;
 }
 .activities li {
@@ -326,10 +330,10 @@ a { color: inherit; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.1rem 1.25rem;
+  padding: 0.9rem 1.1rem;
 }
-.activities strong { font-family: var(--font-heading); font-size: 1.1rem; }
-.activities small { color: var(--muted); font-size: 0.9rem; }
+.activities strong { font-family: var(--font-heading); font-size: 1.02rem; }
+.activities small { color: var(--muted); font-size: 0.82rem; }
 .status {
   justify-self: start;
   font-size: 0.8rem;
@@ -339,16 +343,15 @@ a { color: inherit; }
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
 }
-.ok .status { color: var(--super); background: rgb(61 220 151 / 0.12); }
-.no .status { color: var(--slow); background: rgb(255 107 107 / 0.12); }
 
 /* Windows tips: a numbered list of cards */
 .tips {
   list-style: none;
   counter-reset: tip;
   padding: 0;
-  margin: 1.5rem 0 0;
+  margin: 1rem 0 0;
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1rem;
 }
 .tips li {
@@ -357,13 +360,13 @@ a { color: inherit; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.25rem 1.5rem 1.25rem 4.25rem;
+  padding: 1rem 1.25rem 1rem 3.75rem;
 }
 .tips li::before {
   content: counter(tip);
   position: absolute;
-  left: 1.4rem;
-  top: 1.25rem;
+  left: 1.1rem;
+  top: 1rem;
   width: 2rem;
   height: 2rem;
   display: grid;
@@ -374,9 +377,11 @@ a { color: inherit; }
   font-family: var(--font-heading);
   font-weight: 700;
 }
-.tips h3 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+.tips h3 { margin: 0 0 0.3rem; font-size: 1.08rem; }
+.tips p { font-size: 0.95rem !important; }
 .tips p { margin: 0.3rem 0 0 !important; }
 .tips .how { color: var(--text) !important; }
+
 /* =========================================================
    9. MILESTONE 6: Windows app download
    ========================================================= */
@@ -393,10 +398,60 @@ a { color: inherit; }
   font-size: 0.95rem;
   font-weight: 600;
   margin: 0.4rem 0 0;
-  min-height: 1.5em;
+  min-height: 1.5em;               /* keeps space, so nothing jumps when it loads */
   font-variant-numeric: tabular-nums;
 }
 
+/* =========================================================
+   11. 5-level activity scores, compact results
+   ========================================================= */
+/* Rating on the left, explanation on the right */
+.verdict-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 2.5rem;
+  align-items: end;
+}
 
+/* The bar and the level label side by side */
+.activity-level { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.2rem; }
+.activity-level .meter { flex: 1; margin: 0; }
+.activities .status { font-size: 0.72rem; padding: 0.15rem 0.55rem; }
+.activity-note { color: var(--text) !important; font-size: 0.92rem !important; line-height: 1.45; margin: 0.15rem 0 0 !important; }
 
+/* Level label: same calm colour for every level, red only for Poor */
+.status { color: var(--super); background: rgb(61 220 151 / 0.12); white-space: nowrap; }
 
+/* The 5-part bar: each filled part uses the brand gradient */
+.meter { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 0.35rem; }
+.meter i { height: 6px; border-radius: 3px; background: var(--line); }
+.meter i.on { background: var(--gradient); background-size: 500% 100%; }
+.meter i.on:nth-child(1) { background-position: 0% 0; }
+.meter i.on:nth-child(2) { background-position: 25% 0; }
+.meter i.on:nth-child(3) { background-position: 50% 0; }
+.meter i.on:nth-child(4) { background-position: 75% 0; }
+.meter i.on:nth-child(5) { background-position: 100% 0; }
+
+/* Poor: the only level that turns red */
+.level-0 { border-color: rgb(255 107 107 / 0.45) !important; }
+.level-0 .status { color: var(--slow); background: rgb(255 107 107 / 0.12); }
+.level-0 .meter i.on { background: var(--slow); }
+
+/* "Show more tips" */
+.more-tips { margin-top: 1rem; }
+.more-tips summary {
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--text);
+  width: fit-content;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+}
+.more-tips summary:hover { border-color: var(--violet); }
+.more-tips .tips { counter-reset: tip 3; }   /* keeps numbering going: 4, 5, 6... */
+
+@media (max-width: 760px) {
+  .verdict-head { grid-template-columns: 1fr; }
+}

@@ -6,13 +6,20 @@
 // (Cloudflare and GitHub Pages) share the same numbers.
 const API = 'https://trust777-speedtest.trust7.workers.dev/api'
 
-const statsLine = document.querySelector('#site-stats')
+// Find the counter line. If the page doesn't have one, create it under the Start button.
+let statsLine = document.querySelector('#site-stats')
+if (!statsLine) {
+  statsLine = document.createElement('p')
+  statsLine.id = 'site-stats'
+  statsLine.className = 'site-stats'
+  document.querySelector('#start-btn')?.insertAdjacentElement('afterend', statsLine)
+}
 
 // 1234567 -> "1,234,567"
 const nice = (n) => n.toLocaleString('en-US')
 
 function show(stats) {
-  if (!stats || !statsLine) return
+  if (!stats) return
   statsLine.textContent = `${nice(stats.visits)} visits · ${nice(stats.tests)} speed tests run`
 }
 

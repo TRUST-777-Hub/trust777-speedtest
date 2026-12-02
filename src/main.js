@@ -3,8 +3,10 @@
 import './style.css'
 import { runOneTest } from './speedtest.js'
 import { combineRuns } from './results.js'
-import { rate, activities, tips } from './insights.js'
+import { rate, activities, summary, tips, LEVELS } from './insights.js'
 import { countVisit, countTest } from './stats.js'
+
+countVisit()   // this page load counts as 1 visit
 
 const TOTAL_RUNS = 3
 
@@ -83,43 +85,65 @@ function setGauge(mbps) {
   gaugeTarget = mbps
 }
 
-// Fills in the rating, the activity list and the Windows tips.
+// Fills in the rating, the activity scores and the Windows tips.
 // The `...${}...` strings are "template literals": text with values dropped in.
 function showInsights(result) {
   const rating = rate(result.download)
+  const list = activities(result)
+
+  // A 5-part bar: filled parts = level + 1. Poor (level 0) turns red.
+  const meter = (level) =>
+    `<span class="meter" aria-hidden="true">${LEVELS.map((_, i) => `<i class="${i <= level ? 'on' : ''}"></i>`).join('')}</span>`
 
   verdict.innerHTML = `
-    <p class="verdict-label">Your connection is</p>
-    <h2 class="rating rating-${rating.tone}">${rating.label}</h2>
-    <p class="rating-text">${rating.text}</p>
+    <div class="verdict-head">
+      <div>
+        <p class="verdict-label">Your connection is</p>
+        <h2 class="rating rating-${rating.tone}">${rating.label}</h2>
+      </div>
+      <div>
+        <p class="rating-text">${rating.text}</p>
+        <p class="rating-summary">${summary(list)}</p>
+      </div>
+    </div>
     <ul class="activities">
-      ${activities(result)
+      ${list
         .map(
           (a) => `
-        <li class="${a.ok ? 'ok' : 'no'}">
-          <span class="status">${a.ok ? 'Good' : 'Struggles'}</span>
+        <li class="level-${a.level}">
           <strong>${a.name}</strong>
+          <div class="activity-level">
+            ${meter(a.level)}
+            <span class="status">${a.label}</span>
+          </div>
+          <p class="activity-note">${a.note}</p>
           <small>Needs ${a.need}</small>
         </li>`,
         )
         .join('')}
     </ul>`
 
-  tipsSection.innerHTML = `
-    <h2>Safe ways to speed things up on Windows</h2>
-    <p>Picked for your result. Every change can be switched back at any time.</p>
-    <ol class="tips">
-      ${tips(result)
-        .map(
-          (t) => `
+  // Show the 3 most useful tips straight away. The rest open on click.
+  const all = tips(result)
+  const card = (t) => `
         <li>
           <h3>${t.title}</h3>
           <p>${t.why}</p>
           <p class="how"><b>How:</b> ${t.steps}</p>
-        </li>`,
-        )
-        .join('')}
-    </ol>`
+        </li>`
+
+  tipsSection.innerHTML = `
+    <h2>Safe ways to speed things up on Windows</h2>
+    <p>Picked for your result. Every change can be switched back at any time.</p>
+    <ol class="tips">${all.slice(0, 3).map(card).join('')}</ol>
+    ${
+      all.length > 3
+        ? `<details class="more-tips">
+             <summary>Show ${all.length - 3} more tips</summary>
+             <ol class="tips" start="4">${all.slice(3).map(card).join('')}</ol>
+           </details>`
+        : ''
+    }`
 }
 
 // Colours the run dots: done, running now, or waiting.
@@ -129,8 +153,6 @@ function setRunDots(currentRun) {
     dot.classList.toggle('active', index === currentRun)
   })
 }
-
-countVisit()   // this page load counts as 1 visit
 
 startButton.addEventListener('click', async () => {
   countTest()  // each Start click counts as 1 test
