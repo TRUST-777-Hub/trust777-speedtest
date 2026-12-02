@@ -4,6 +4,7 @@ import './style.css'
 import { runOneTest } from './speedtest.js'
 import { combineRuns } from './results.js'
 import { rate, activities, tips } from './insights.js'
+import { countVisit, countTest } from './stats.js'
 
 const TOTAL_RUNS = 3
 
@@ -129,7 +130,11 @@ function setRunDots(currentRun) {
   })
 }
 
+countVisit()   // this page load counts as 1 visit
+
 startButton.addEventListener('click', async () => {
+  countTest()  // each Start click counts as 1 test
+
   // 1. Reset the page and lock the button.
   startButton.disabled = true
   startButton.textContent = 'Testing...'

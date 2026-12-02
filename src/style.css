@@ -384,3 +384,19 @@ a { color: inherit; }
 .app-download p { max-width: 36em; margin-left: auto; margin-right: auto; }
 .btn-link { display: inline-block; text-decoration: none; margin-top: 1.5rem; }
 .app-download .data-note a { color: var(--text); }
+
+/* =========================================================
+   10. Visit and test counter
+   ========================================================= */
+.site-stats {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0.4rem 0 0;
+  min-height: 1.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+
+
+
