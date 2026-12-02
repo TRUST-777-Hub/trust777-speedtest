@@ -455,3 +455,32 @@ a { color: inherit; }
 @media (max-width: 760px) {
   .verdict-head { grid-template-columns: 1fr; }
 }
+
+/* =========================================================
+   12. HEADER TITLE: "Internet Speed Tester" in the middle
+   ========================================================= */
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;   /* logo | title | button: title stays exactly centred */
+  align-items: center;
+  gap: 1rem;
+}
+.nav { justify-self: end; }
+.header-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #ffffff 0%, #ffffff 40%, #9fb4ff 70%, #ca6ce6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Phones: logo and button on top, the title on its own line below, centred */
+@media (max-width: 720px) {
+  .site-header { grid-template-columns: 1fr auto; row-gap: 0.4rem; }
+  .header-title { grid-column: 1 / -1; grid-row: 2; text-align: center; }
+}
