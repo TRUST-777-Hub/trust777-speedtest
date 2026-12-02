@@ -210,6 +210,9 @@ startButton.addEventListener('click', async () => {
 
   showInsights(final)
   afterTest.hidden = false
+
+  // Tell other parts of the page (like the Share button in share.js) the final result.
+  window.dispatchEvent(new CustomEvent('trust777:result', { detail: { ...final, label: rate(final.download).label } }))
   startButton.disabled = false
   startButton.textContent = 'Test again'
 })

@@ -1,0 +1,34 @@
+/* share.css: "Share your result" buttons, and the guides teaser on the home page */
+.share-box { margin: 1.25rem auto 0; text-align: center; }
+.share-box[hidden] { display: none; }
+.share-title { font-family: var(--font-heading); font-weight: 700; margin: 0 0 0.6rem; }
+.share-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.share-btn {
+  font: 600 0.95rem var(--font-heading);
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 0.55rem 1.15rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.share-btn:hover { border-color: var(--violet); }
+.share-main { background: var(--gradient); border-color: transparent; color: #fff; }
+
+.guides-teaser { text-align: center; }
+.guide-links {
+  list-style: none; padding: 0; margin: 1.25rem auto 0; max-width: 1000px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; text-align: left;
+}
+.guide-links a {
+  display: block; height: 100%; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.3rem;
+  transition: border-color 0.2s ease;
+}
+.guide-links a:hover { border-color: var(--violet); }
+.guide-links strong { display: block; font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 0.3rem; }
+.guide-links span { color: var(--muted); font-size: 0.95rem; }
+.more-guides { display: inline-block; margin-top: 1rem; color: #c9a8ff; font-weight: 600; }
+.site-footer a { color: var(--muted); }
