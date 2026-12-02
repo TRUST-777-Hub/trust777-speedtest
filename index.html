@@ -47,6 +47,9 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="TRUST777" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
     <!-- 3. Fonts: Sora for headings and numbers, Plus Jakarta Sans for reading -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -188,16 +191,20 @@
             <p class="data-note">New apps are not yet known to Windows, so it may show "Windows protected your PC". Click More info, then Run anyway.</p>
           </div>
           <div class="app-card" id="android-app">
-            <h3>Android</h3>
+            <h3 id="phone-title">Android</h3>
             <p>Adds TRUST777 to your home screen and opens full screen, like any app. Under 1 MB.</p>
             <button class="btn-start btn-link" id="install-btn" type="button">Install on Android</button>
             <ol class="install-help" id="install-help" hidden>
               <li>Open this page in Chrome on your phone.</li>
               <li>Tap the three-dot menu at the top right.</li>
               <li>Tap Install app (or Add to Home screen).</li>
-              <li>On iPhone, use Safari: tap Share, then Add to Home Screen.</li>
             </ol>
-            <p class="data-note">Works on Android 8 and newer. Also works on iPhone.</p>
+            <ol class="install-help" id="install-help-ios" hidden>
+              <li>Tap the Share button: the square with an arrow pointing up. In Safari it is at the bottom (or inside the three-dot menu). In Chrome it is at the top right.</li>
+              <li>Scroll down and tap Add to Home Screen.</li>
+              <li>Tap Add. TRUST777 now opens from your home screen, full screen.</li>
+            </ol>
+            <p class="data-note" id="phone-note">Works on Android 8 and newer, and on iPhone and iPad.</p>
           </div>
         </div>
       </section>
