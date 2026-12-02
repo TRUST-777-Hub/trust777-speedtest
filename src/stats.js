@@ -20,7 +20,7 @@ const nice = (n) => n.toLocaleString('en-US')
 
 function show(stats) {
   if (!stats) return
-  statsLine.textContent = `${nice(stats.visits)} visits · ${nice(stats.tests)} speed tests run`
+  statsLine.textContent = `${nice(stats.visits)} visitors · ${nice(stats.tests)} speed tests run`
 }
 
 // While you develop on localhost we only READ the numbers,
