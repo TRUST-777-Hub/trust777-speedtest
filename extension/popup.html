@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TRUST777 Speed Test</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <!-- Orange top: logo, gauge and the Start button -->
+    <header class="hero">
+      <div class="brand">
+        <img src="/icons/icon-48.png" alt="" width="30" height="30" />
+        <span class="wordmark">TRUST<b>777</b></span>
+        <span class="tagline">Speed Test</span>
+      </div>
+
+      <div class="gauge" id="gauge">
+        <svg viewBox="0 0 200 120" aria-hidden="true">
+          <path class="track" d="M20 105 A80 80 0 0 1 180 105" />
+          <path class="fill" id="gauge-fill" d="M20 105 A80 80 0 0 1 180 105" />
+        </svg>
+        <div class="readout">
+          <span class="value" id="live-speed">0</span>
+          <span class="unit">Mbps</span>
+        </div>
+      </div>
+
+      <p class="status" id="status" aria-live="polite">Ready when you are.</p>
+      <button class="start" id="start-btn" type="button">Start test</button>
+    </header>
+
+    <main>
+      <!-- Shown only while TRUST777 is not pinned to the toolbar -->
+      <div class="pin-tip" id="pin-tip" hidden>
+        <p><strong>Pin me for one-click tests:</strong> click <svg class="ico" viewBox="0 0 24 24" aria-label="puzzle piece icon"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg> at the top right, then <svg class="ico" viewBox="0 0 24 24" aria-label="pin icon"><path d="M16 3v2h-1v6l2 3v2h-4v6h-2v-6H7v-2l2-3V5H8V3z"/></svg> next to TRUST777.</p>
+        <button type="button" id="pin-close" aria-label="Hide this tip">&times;</button>
+      </div>
+
+      <!-- The 4 numbers -->
+      <section class="metrics">
+        <div class="metric"><span>Download</span><strong id="m-download">-</strong><small>Mbps</small></div>
+        <div class="metric"><span>Upload</span><strong id="m-upload">-</strong><small>Mbps</small></div>
+        <div class="metric"><span>Ping</span><strong id="m-ping">-</strong><small>ms</small></div>
+        <div class="metric"><span>Jitter</span><strong id="m-jitter">-</strong><small>ms</small></div>
+      </section>
+
+      <!-- Filled in after the test -->
+      <section class="verdict" id="verdict" hidden>
+        <p class="eyebrow">Your connection is</p>
+        <h1 id="rating">-</h1>
+        <ul class="activities" id="activities"></ul>
+      </section>
+
+      <p class="hint" id="hint">Takes about a minute. You can close this window, the test keeps going.</p>
+
+      <a class="report" id="report-link" href="https://trust777-speedtest.trust7.workers.dev/" target="_blank" rel="noopener">
+        See the full report and tips
+      </a>
+    </main>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>

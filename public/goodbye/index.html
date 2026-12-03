@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Shown after someone removes the TRUST777 Chrome extension.
+         noindex keeps this page out of Google search results. -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ff7900" />
+    <title>Goodbye from TRUST777</title>
+    <link rel="icon" href="../trust777-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      /* This page has its own styles, so it never affects the rest of the site */
+      :root {
+        --orange: #ff7900;
+        --text: #1b1b1f;
+        --muted: #5d5d66;
+        --line: #ececec;
+        --rain: #e6f2ff;
+        --heading: 'Sora', 'Segoe UI', system-ui, sans-serif;
+        --body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #fff; color: var(--text); font: 18px/1.6 var(--body); }
+
+      .hero { background: var(--orange); color: #fff; text-align: center; padding: 40px 16px 48px; }
+
+      /* The sad little cloud with rain falling from it */
+      .cloud { position: relative; width: 104px; height: 150px; margin: 0 auto; }
+      .cloud img { width: 104px; height: 104px; border-radius: 24px; filter: grayscale(0.85); box-shadow: 0 10px 30px rgb(0 0 0 / 0.2); }
+      .drop {
+        position: absolute;
+        top: 96px;
+        width: 9px;
+        height: 9px;
+        border-radius: 0 50% 50% 50%;
+        background: var(--rain);
+        transform: rotate(45deg);
+        opacity: 0;
+        animation: fall 1.4s linear infinite;
+      }
+      .drop:nth-child(2) { left: 24px; animation-delay: 0s; }
+      .drop:nth-child(3) { left: 50px; animation-delay: 0.5s; }
+      .drop:nth-child(4) { left: 76px; animation-delay: 0.9s; }
+      @keyframes fall {
+        0% { opacity: 0; translate: 0 0; }
+        15% { opacity: 1; }
+        100% { opacity: 0; translate: 0 48px; }
+      }
+
+      h1 { font: 800 clamp(34px, 6vw, 54px)/1.1 var(--heading); margin: 18px 0 12px; }
+      .hero p { max-width: 560px; margin: 0 auto; font-size: 20px; }
+
+      main { max-width: 640px; margin: 0 auto; padding: 36px 16px 48px; text-align: center; }
+      h2 { font: 700 22px var(--heading); margin: 0 0 14px; }
+      .miss { list-style: none; padding: 0; margin: 0 0 30px; display: grid; gap: 10px; text-align: left; }
+      .miss li { background: #fafafa; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+      .miss li::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 12px; border-radius: 50%; background: var(--orange); vertical-align: 2px; }
+
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+      .btn { font: 700 17px var(--heading); text-decoration: none; padding: 13px 26px; border-radius: 999px; }
+      .btn.main { background: var(--orange); color: #fff; box-shadow: 0 8px 20px rgb(255 121 0 / 0.3); }
+      .btn.alt { border: 2px solid var(--orange); color: #d35f00; }
+      .note { margin-top: 28px; color: var(--muted); font-size: 16px; }
+
+      @media (prefers-reduced-motion: reduce) { .drop { animation: none; opacity: 0; } }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="cloud" aria-hidden="true">
+        <img src="../trust777-icon.png" alt="" />
+        <span class="drop"></span><span class="drop"></span><span class="drop"></span>
+      </div>
+      <h1>Well, this is awkward.</h1>
+      <p>TRUST777 has left your browser. Our little cloud is taking it pretty hard. It's fine. It's totally fine.</p>
+    </header>
+
+    <main>
+      <h2>Things we'll miss about you</h2>
+      <ul class="miss">
+        <li>Explaining your ping in plain English, like a proud friend.</li>
+        <li>Cheering quietly every time both runs agreed.</li>
+        <li>Being the orange cloud in your toolbar. We had a good spot.</li>
+      </ul>
+
+      <div class="actions">
+        <a class="btn main" href="../">Test my speed on the website</a>
+        <a class="btn alt" href="../guides/">Read the speed guides</a>
+      </div>
+
+      <p class="note">No hard feelings. The full test is always free on the web.<br />Changed your mind? Search for TRUST777 in the Chrome Web Store.</p>
+    </main>
+  </body>
+</html>
