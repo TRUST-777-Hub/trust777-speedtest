@@ -1,6 +1,6 @@
 // fx.js: a little celebration when someone presses Start test or Test again.
 // 1. About 10 tiny stars burst out of the button
-// 2. A white ring appears around the button and fades away over 2 seconds
+// 2. A quick double shockwave ring that vanishes in under half a second
 // Pure CSS animations on a few tiny elements, so it costs almost nothing
 // and never touches the speed test itself. Everything removes itself afterwards.
 import './fx.css'
@@ -33,13 +33,15 @@ button?.addEventListener('click', () => {
     document.body.append(star)
   }
 
-  // 2. Ring: same shape as the button, a little bigger, fading out.
-  const ring = document.createElement('span')
-  ring.className = 'fx-ring'
-  ring.style.left = `${x}px`
-  ring.style.top = `${y}px`
-  ring.style.width = `${box.width}px`
-  ring.style.height = `${box.height}px`
-  ring.addEventListener('animationend', () => ring.remove())
-  document.body.append(ring)
+  // 2. Shockwave: two quick rings that snap outward and vanish (under half a second).
+  for (const extra of ['', 'second']) {
+    const ring = document.createElement('span')
+    ring.className = `fx-ring ${extra}`
+    ring.style.left = `${x}px`
+    ring.style.top = `${y}px`
+    ring.style.width = `${box.width}px`
+    ring.style.height = `${box.height}px`
+    ring.addEventListener('animationend', () => ring.remove())
+    document.body.append(ring)
+  }
 })

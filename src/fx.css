@@ -1,36 +1,33 @@
-/* fx.css: star burst and white ring for the Start button (see fx.js) */
-
-.fx-star,
-.fx-ring {
+/* fx.css: star burst and a quick shockwave ring for the Start button (see fx.js) */
+.fx-star, .fx-ring {
   position: absolute;
-  pointer-events: none;           /* never blocks a click */
+  pointer-events: none;
   z-index: 50;
   transform: translate(-50%, -50%);
 }
-
-/* A 5-point star drawn with a clip-path shape (no images, no emojis) */
 .fx-star {
   width: var(--size);
   height: var(--size);
-  background: linear-gradient(135deg, #ffffff, #ca6ce6);
+  background: #ffffff;
+  filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.9));
   clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-  animation: fx-burst 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+  animation: fx-burst 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
 }
 @keyframes fx-burst {
   0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.3) rotate(0deg); }
   70%  { opacity: 1; }
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(180deg); }
 }
-
-/* White ring that hugs the button, grows a little and fades out in 2 seconds */
+/* Shockwave: a ring that snaps outward and vanishes in under half a second.
+   A second, softer ring follows 80 ms later for a "ripple" feel. */
 .fx-ring {
-  border: 3px solid #ffffff;
+  border: 3px solid var(--ring, #ff7900);
   border-radius: 999px;
-  box-shadow: 0 0 18px rgb(255 255 255 / 0.5);
-  animation: fx-ring 2s ease-out forwards;
+  box-shadow: 0 0 14px var(--ring, #ff7900);
+  animation: fx-wave 0.45s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
 }
-@keyframes fx-ring {
+.fx-ring.second { border-width: 2px; opacity: 0; animation-delay: 0.08s; animation-duration: 0.5s; }
+@keyframes fx-wave {
   0%   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.25); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.35, 1.7); }
 }

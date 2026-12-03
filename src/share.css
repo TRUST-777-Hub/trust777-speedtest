@@ -30,5 +30,5 @@
 .guide-links a:hover { border-color: var(--violet); }
 .guide-links strong { display: block; font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 0.3rem; }
 .guide-links span { color: var(--muted); font-size: 0.95rem; }
-.more-guides { display: inline-block; margin-top: 1rem; color: #c9a8ff; font-weight: 600; }
+.more-guides { display: inline-block; margin-top: 1rem; color: #d35f00; font-weight: 600; }
 .site-footer a { color: var(--muted); }

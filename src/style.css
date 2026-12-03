@@ -4,15 +4,17 @@
    and the whole site updates. These are called "CSS variables".
    ========================================================= */
 :root {
-  --blue: #004aad;           /* left side of the logo gradient */
-  --violet: #ca6ce6;         /* right side of the logo gradient */
-  --gradient: linear-gradient(90deg, #2f6bff, var(--violet));
+  --blue: #004aad;           /* logo gradient, left (used only by the logo) */
+  --violet: #ff7900;         /* main accent: TRUST777 orange */
+  --orange: #ff7900;         /* TRUST777 orange */
+  --gradient: linear-gradient(90deg, #ff7900, #ff9b3d);   /* buttons, bars, highlights */
 
-  --bg: #0b0f1f;             /* page background: deep navy */
-  --surface: #141a30;        /* cards sit on this */
-  --line: #262e4d;           /* thin borders */
-  --text: #f3f5fc;           /* main text */
-  --muted: #b3bad6;          /* secondary text, still easy to read */
+  --bg: #ffffff;             /* page background: white */
+  --surface: #fafafa;        /* cards sit on this */
+  --line: #ececec;           /* thin borders */
+  --text: #1b1b1f;           /* main text: near black */
+  --muted: #5d5d66;          /* secondary text, still easy to read */
+  --ring: #ffffff;           /* button shockwave colour (see fx.css) */
 
   --font-heading: 'Sora', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
@@ -290,9 +292,9 @@ a { color: inherit; }
    8. MILESTONE 4: rating, activities, Windows tips
    ========================================================= */
 :root {
-  --slow: #ff6b6b;
-  --mid: #ffb547;
-  --super: #3ddc97;
+  --slow: #d93025;
+  --mid: #c26a00;
+  --super: #1e8e5a;
 }
 
 .verdict-label {
@@ -484,3 +486,59 @@ a { color: inherit; }
   .site-header { grid-template-columns: 1fr auto; row-gap: 0.4rem; }
   .header-title { grid-column: 1 / -1; grid-row: 2; text-align: center; }
 }
+
+/* =========================================================
+   13. ORANGE HERO THEME
+   White page, with a full-width orange band behind the
+   header and the speed test. The logo keeps its own colours.
+   ========================================================= */
+body { background: var(--bg); color: var(--text); }
+
+/* The orange band: the box-shadow + clip-path trick stretches the
+   orange to the screen edges while the content stays centred. */
+.site-header, .test-panel { background: var(--orange); box-shadow: 0 0 0 100vmax var(--orange); clip-path: inset(0 -100vmax); }
+.site-header, .test-panel, .test-panel h1, .test-panel .gauge-value { color: #ffffff; }
+.header-title { background: none; color: #ffffff; }
+.site-header .logo span { color: #ffffff; }
+.site-header .logo b { background: none; color: var(--text); -webkit-text-fill-color: var(--text); }
+.site-header .btn-outline { color: #ffffff; border-color: rgb(255 255 255 / 0.6); }
+.site-header .btn-outline:hover { border-color: #ffffff; background: rgb(255 255 255 / 0.12); }
+
+.test-panel .gradient-text { background: none; color: var(--text); -webkit-text-fill-color: var(--text); }
+.test-panel .subtitle, .test-panel .data-note, .test-panel .phase, .test-panel .site-stats,
+.test-panel .run-summary, .test-panel .runs, .test-panel .gauge-unit { color: rgb(255 255 255 / 0.92); }
+
+/* Gauge: white arc on orange */
+.test-panel .gauge-track { stroke: rgb(255 255 255 / 0.3); }
+.test-panel .gauge stop { stop-color: #ffffff; }
+@keyframes gauge-glow {
+  from { filter: drop-shadow(0 0 4px rgb(255 255 255 / 0.4)); }
+  to   { filter: drop-shadow(0 0 16px rgb(255 255 255 / 0.85)); }
+}
+
+/* White Start button with orange text */
+.test-panel .btn-start { background: #ffffff; color: var(--orange); box-shadow: 0 10px 30px rgb(0 0 0 / 0.15); }
+.test-panel .btn-start:hover { box-shadow: 0 14px 36px rgb(0 0 0 / 0.22); }
+.test-panel .btn-start:focus-visible { outline-color: #ffffff; }
+
+/* Run dots */
+.test-panel .runs li::before { border-color: #ffffff; }
+.test-panel .runs li.active::before, .test-panel .runs li.done::before { background: #ffffff; border-color: #ffffff; }
+.test-panel .runs li.active, .test-panel .runs li.done { color: #ffffff; }
+
+/* Result cards: white on orange */
+.test-panel .metric { background: #ffffff; border-color: transparent; color: var(--text); }
+.test-panel .metric h2, .test-panel .metric-value small { color: var(--muted); }
+
+/* Share buttons inside the orange band */
+.test-panel .share-title { color: #ffffff; }
+.test-panel .share-btn { background: rgb(255 255 255 / 0.15); color: #ffffff; border-color: rgb(255 255 255 / 0.55); }
+.test-panel .share-btn:hover { border-color: #ffffff; }
+.test-panel .share-main { background: #ffffff; color: var(--orange); border-color: #ffffff; }
+
+/* Level labels and the red "Poor" on a white page */
+.status { color: var(--super); background: rgb(30 142 90 / 0.1); }
+.level-0 { border-color: rgb(217 48 37 / 0.4) !important; }
+.level-0 .status { color: var(--slow); background: rgb(217 48 37 / 0.08); }
+.btn-start { box-shadow: 0 10px 30px rgb(255 121 0 / 0.3); }
+.more-guides { color: var(--orange); }
