@@ -3,7 +3,7 @@
 import './style.css'
 import { runOneTest } from './speedtest.js'
 import { combineRuns } from './results.js'
-import { rate, activities, summary, tips, LEVELS } from './insights.js'
+import { rate, activities, tips, LEVELS } from './insights.js'
 import { countVisit, countTest } from './stats.js'
 
 countVisit()   // this page load counts as 1 visit
@@ -100,10 +100,6 @@ function showInsights(result) {
       <div>
         <p class="verdict-label">Your connection is</p>
         <h2 class="rating rating-${rating.tone}">${rating.label}</h2>
-      </div>
-      <div>
-        <p class="rating-text">${rating.text}</p>
-        <p class="rating-summary">${summary(list)}</p>
       </div>
     </div>
     <ul class="activities">
