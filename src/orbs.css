@@ -1,0 +1,60 @@
+/* orbs.css: three soft white circles drifting slowly inside the orange band.
+   Why it stays light:
+   - The blur is a radial gradient (white in the middle, fading to clear),
+     not filter: blur(), so the browser paints each circle only once.
+   - They move with transform only. The graphics card slides them around,
+     so the page never has to re-layout or repaint while they drift.
+   - pointer-events: none means they can never block a click. */
+.test-panel { position: relative; }
+.test-panel > * { position: relative; z-index: 1; }   /* content sits above the circles */
+main { overflow-x: clip; }                            /* circles never cause sideways scrolling */
+
+.test-panel > .orbs {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);       /* stretch across the full screen width, like the orange */
+  width: 100vw;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;              /* tells the browser nothing in here affects the rest of the page */
+}
+
+.orbs span {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.32) 0%, rgb(255 255 255 / 0.12) 45%, rgb(255 255 255 / 0) 70%);
+  will-change: transform;
+}
+.orbs span:nth-child(1) { width: 340px; height: 340px; top: 4%;  left: 6%;  animation: orb-a 26s ease-in-out infinite alternate; }
+.orbs span:nth-child(2) { width: 260px; height: 260px; top: 38%; right: 8%; animation: orb-b 21s ease-in-out infinite alternate; }
+.orbs span:nth-child(3) { width: 420px; height: 420px; bottom: 2%; left: 38%; animation: orb-c 32s ease-in-out infinite alternate; }
+
+@keyframes orb-a {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(22vw, 60px, 0) scale(1.15); }
+  100% { transform: translate3d(8vw, 160px, 0) scale(0.9); }
+}
+@keyframes orb-b {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-18vw, -90px, 0) scale(0.85); }
+  100% { transform: translate3d(-30vw, 40px, 0) scale(1.1); }
+}
+@keyframes orb-c {
+  0%   { transform: translate3d(0, 0, 0) scale(0.95); }
+  50%  { transform: translate3d(-20vw, -120px, 0) scale(1.1); }
+  100% { transform: translate3d(14vw, -60px, 0) scale(1); }
+}
+
+/* Smaller circles on phones */
+@media (max-width: 720px) {
+  .orbs span:nth-child(1) { width: 220px; height: 220px; }
+  .orbs span:nth-child(2) { width: 180px; height: 180px; }
+  .orbs span:nth-child(3) { width: 260px; height: 260px; }
+}
+
+/* People who ask their device for less motion: the circles stay still. */
+@media (prefers-reduced-motion: reduce) {
+  .orbs span { animation: none; }
+}

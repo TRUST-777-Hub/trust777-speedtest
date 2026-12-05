@@ -4,6 +4,8 @@
 // Pure CSS animations on a few tiny elements, so it costs almost nothing
 // and never touches the speed test itself. Everything removes itself afterwards.
 import './fx.css'
+import './orbs.css'   // the three drifting circles in the orange band
+import './piano.js'   // a piano note on every button press
 
 const button = document.querySelector('#start-btn')
 const STAR_COUNT = 10
