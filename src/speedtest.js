@@ -56,6 +56,9 @@ export function runOneTest(onProgress) {
         upload: toMbps(r.getUploadBandwidth()),
         ping: r.getUnloadedLatency() ?? 0,
         jitter: r.getUnloadedJitter() ?? 0,
+        // Ping measured WHILE the line is busy downloading or uploading.
+        // We keep the worse of the two: that's what a video call feels during a big download.
+        loadedPing: Math.max(r.getDownLoadedLatency() ?? 0, r.getUpLoadedLatency() ?? 0),
       }
     }
 

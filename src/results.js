@@ -23,6 +23,8 @@ export function combineRuns(runs) {
     upload: average(pick('upload')),
     ping: median(pick('ping')),
     jitter: median(pick('jitter')),
+    // Ping under load (for the responsiveness grade). 0 means it could not be measured.
+    loadedPing: median(pick('loadedPing').map((v) => v || 0)),
     // The slowest run: streaming buffers at your worst moment, so insights.js uses these.
     slowestDownload: Math.min(...pick('download')),
     slowestUpload: Math.min(...pick('upload')),

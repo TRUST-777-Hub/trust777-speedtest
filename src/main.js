@@ -161,6 +161,7 @@ startButton.addEventListener('click', async () => {
   showNumbers({})
   setGauge(0)
   gauge.classList.add('testing')   // switches on the colour glow
+  window.dispatchEvent(new CustomEvent('trust777:start'))   // tells the live graph to start fresh
 
   // 2. Run the test twice in a row, keeping every result.
   const runs = []
@@ -171,6 +172,8 @@ startButton.addEventListener('click', async () => {
       phaseText.textContent = `Run ${i + 1} of ${TOTAL_RUNS}: ${PHASE_TEXT[phase] ?? 'testing'}...`
       showNumbers(numbers)
       setGauge(liveMbps)
+      // Tells the live graph (livechart.js) about every new speed reading.
+      window.dispatchEvent(new CustomEvent('trust777:progress', { detail: { run: i, phase, mbps: liveMbps } }))
     })
 
     // If nothing could be measured, the test server was unreachable.

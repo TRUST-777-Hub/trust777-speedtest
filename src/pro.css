@@ -1,0 +1,98 @@
+/* pro.css: styles for the three pro features (live graph, busy-line grade, history). */
+
+[hidden] { display: none !important; }
+
+/* ---------- 1. Live speed graph (sits inside the orange band) ---------- */
+.live-chart {
+  max-width: 640px;
+  margin: 1rem auto 0;
+  padding: 0.9rem 1rem 0.7rem;
+  background: rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: var(--radius);
+  text-align: left;
+}
+.chart-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+.chart-title { font-family: var(--font-heading); font-weight: 700; color: #fff; font-size: 0.95rem; }
+.chart-legend { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; color: rgb(255 255 255 / 0.92); }
+.chart-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 0.5rem; }
+.chart-legend i:first-child { margin-left: 0; }
+.chart-legend .dl { background: #fff; }
+.chart-legend .ul { background: #1b1b1f; }
+.live-chart canvas { display: block; width: 100%; height: 140px; }
+.chart-peaks { margin: 0.45rem 0 0; font-size: 0.85rem; color: rgb(255 255 255 / 0.95); min-height: 1.2em; }
+
+/* ---------- 2. Responsiveness under load (bufferbloat grade) ---------- */
+.resp { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; }
+.resp-grade {
+  width: 108px; height: 108px; border-radius: 26px;
+  display: grid; place-items: center;
+  font-family: var(--font-heading); font-weight: 800; font-size: 2.8rem; color: #fff;
+}
+.grade-top { background: linear-gradient(135deg, #1e8e5a, #2fbf7a); }
+.grade-ok  { background: linear-gradient(135deg, #ff7900, #ffa24a); }
+.grade-mid { background: linear-gradient(135deg, #c26a00, #e08c1e); }
+.grade-low { background: linear-gradient(135deg, #d93025, #f0584c); }
+.resp-body h2 { margin-top: 0.15rem !important; }
+.resp-body > p:not(.verdict-label) { max-width: 44em; }
+.resp-bars { margin: 1rem 0 0.6rem; display: grid; gap: 0.55rem; max-width: 560px; }
+.resp-bars div { display: grid; grid-template-columns: 7.5rem 1fr 4.5rem; align-items: center; gap: 0.75rem; font-size: 0.95rem; }
+.resp-bars span { color: var(--muted); }
+.resp-bars b { display: block; height: 12px; border-radius: 99px; background: #1e8e5a; transition: width 0.8s ease; }
+.resp-bars b.busy { background: var(--orange); }
+.resp-bars em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.resp-note { font-size: 0.88rem !important; }
+
+/* ---------- 3. Speed history ---------- */
+.hist-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.hist-clear {
+  font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--muted);
+  background: none; border: 1px solid var(--line); border-radius: 99px; padding: 0.4rem 0.9rem; cursor: pointer;
+}
+.hist-clear:hover { color: var(--text); border-color: var(--muted); }
+.hist-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin: 1rem 0; }
+.hist-stats > div {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 0.8rem 1rem; display: grid; gap: 0.15rem;
+}
+.hist-stats span { color: var(--muted); font-size: 0.85rem; }
+.hist-stats strong { font-family: var(--font-heading); font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+.hist-stats small { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.hist-stats .chg { font-size: 0.82rem; font-weight: 700; }
+.chg.up { color: #1e8e5a; }
+.chg.down { color: #d93025; }
+.chg.same { color: var(--muted); font-weight: 600; }
+
+.hist-chart-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; }
+.chart-legend.dark { display: flex; color: var(--muted); margin-bottom: 0.4rem; }
+.chart-legend.dark .dl { background: var(--orange); }
+.chart-legend.dark em { font-style: normal; margin-left: auto; padding-left: 1rem; }
+.hist-chart { display: block; width: 100%; height: 160px; overflow: visible; }
+.hist-area { fill: rgb(255 121 0 / 0.12); }
+.hist-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hist-line.dl { stroke: var(--orange); }
+.hist-line.ul { stroke: #1b1b1f; }
+.hist-dots path { fill: none; stroke-width: 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hist-dots.dl path { stroke: var(--orange); }
+.hist-dots.ul path { stroke: #1b1b1f; }
+.hist-empty { padding: 1.5rem 0; text-align: center; }
+
+.hist-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.hist-table th { text-align: left; color: var(--muted); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); }
+.hist-table td { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--line); }
+.hist-note { font-size: 0.88rem !important; margin-top: 0.75rem !important; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .resp { grid-template-columns: 1fr; gap: 1rem; }
+  .resp-grade { width: 84px; height: 84px; font-size: 2.2rem; border-radius: 20px; }
+  .resp-bars div { grid-template-columns: 6rem 1fr 4rem; }
+  .hist-stats { grid-template-columns: 1fr 1fr; }
+  .hist-table th:nth-child(5), .hist-table td:nth-child(5) { display: none; }
+  .live-chart canvas { height: 120px; }
+}
+@media (prefers-reduced-motion: reduce) { .resp-bars b { transition: none; } }
+@media (max-width: 600px) {
+  .hist-table { font-size: 0.85rem; }
+  .hist-table td { white-space: nowrap; padding: 0.5rem 0.35rem; }
+}

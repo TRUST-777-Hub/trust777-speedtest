@@ -111,6 +111,7 @@
           <li>Run 2</li>
         </ol>
         <p class="run-summary" id="run-summary"></p>
+        <div class="live-chart" id="live-chart" hidden></div>
         <div class="share-box" id="share-box" hidden></div>
 
         <!-- The 4 numbers we measure -->
@@ -185,11 +186,10 @@
         <div class="app-cards">
           <div class="app-card">
             <h3>Windows</h3>
-            <p>Opens in its own window. Just 3 MB: download it and double-click.</p>
-            <a class="btn-start btn-link" href="https://github.com/TRUST-777-Hub/trust777-speedtest/releases/latest/download/TRUST777-Portable.exe">Download for Windows</a>
-            <p class="data-note">Windows 10 and 11, 64-bit.
-              <a href="https://github.com/TRUST-777-Hub/trust777-speedtest/releases/latest">All versions</a></p>
-            <p class="data-note">Windows warning? Select More info, then Run anyway.</p>
+            <p>Opens in its own window and updates itself through the Microsoft Store.</p>
+            <a class="btn-start btn-link" href="https://apps.microsoft.com/detail/9NKB0GXK3SJW" target="_blank" rel="noopener">Get it from Microsoft</a>
+            <p class="data-note">Windows 10 and 11. Verified and signed by Microsoft.</p>
+            <p class="data-note">Prefer no install? <a href="https://github.com/TRUST-777-Hub/trust777-speedtest/releases/latest/download/TRUST777-Portable.exe">Portable version</a> (unsigned, so Windows may warn you).</p>
           </div>
           <div class="app-card" id="android-app">
             <h3 id="phone-title">Android</h3>
@@ -221,5 +221,6 @@
     <script type="module" src="/src/pwa.js"></script>
     <script type="module" src="/src/fx.js"></script>
     <script type="module" src="/src/share.js"></script>
+    <script type="module" src="/src/pro.js"></script>
   </body>
 </html>
