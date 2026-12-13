@@ -22,7 +22,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TRUST777" />
     <meta property="og:title" content="TRUST777 Speed Test: how fast is your internet, really?" />
-    <meta property="og:description" content="Free speed test that runs twice for an accurate result and explains your download, upload, ping and jitter in plain English." />
+    <meta property="og:description" content="Free speed test that runs twice for an accurate result, grades lag under load from A+ to F, and explains your download, upload, ping and jitter in plain English." />
     <meta property="og:url" content="https://trust777-speedtest.trust7.workers.dev/" />
     <meta property="og:image" content="https://trust777-speedtest.trust7.workers.dev/trust777-icon.png" />
     <meta name="twitter:card" content="summary" />
@@ -31,14 +31,56 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "TRUST777 Speed Test",
-        "url": "https://trust777-speedtest.trust7.workers.dev/",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Windows, macOS, Android, iOS, Linux",
-        "description": "Free internet speed test that measures download, upload, ping and jitter twice and explains the result in plain English.",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "publisher": { "@type": "Organization", "name": "TRUST777" }
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://trust777-speedtest.trust7.workers.dev/#web",
+            "name": "TRUST777 Internet Speed Test",
+            "url": "https://trust777-speedtest.trust7.workers.dev/",
+            "image": "https://trust777-speedtest.trust7.workers.dev/trust777-icon.png",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Windows, macOS, Android, iOS, Linux",
+            "browserRequirements": "Requires a modern web browser with JavaScript",
+            "description": "Free, open-source internet speed test that measures download, upload, ping and jitter twice, grades how much your connection lags when busy, and explains the result in plain English.",
+            "featureList": [
+              "Download and upload speed, ping and jitter",
+              "Two runs averaged for an accurate result",
+              "Live speed graph while the test runs",
+              "Responsiveness under load (bufferbloat) grade from A+ to F",
+              "Speed history with trend chart, saved only on your device",
+              "Plain-language rating for streaming, gaming, video calls and more",
+              "Safe Windows tips to improve your connection",
+              "No account, no ads, no tracking"
+            ],
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@id": "https://trust777-speedtest.trust7.workers.dev/#org" },
+            "sameAs": [
+              "https://apps.microsoft.com/detail/9NKB0GXK3SJW",
+              "https://github.com/TRUST-777-Hub/trust777-speedtest"
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://trust777-speedtest.trust7.workers.dev/#windows",
+            "name": "Internet Speed Test BY TRUST777",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Windows 10, Windows 11",
+            "softwareVersion": "1.4.0",
+            "downloadUrl": "https://apps.microsoft.com/detail/9NKB0GXK3SJW",
+            "installUrl": "https://apps.microsoft.com/detail/9NKB0GXK3SJW",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@id": "https://trust777-speedtest.trust7.workers.dev/#org" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://trust777-speedtest.trust7.workers.dev/#org",
+            "name": "TRUST777",
+            "url": "https://trust777-speedtest.trust7.workers.dev/",
+            "logo": "https://trust777-speedtest.trust7.workers.dev/trust777-icon.png",
+            "sameAs": ["https://github.com/TRUST-777-Hub"]
+          }
+        ]
       }
     </script>
     <link rel="icon" type="image/png" href="/trust777-icon.png" />
