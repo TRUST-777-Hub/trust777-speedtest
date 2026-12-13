@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- 2. SEO: what Google shows in search results -->
-    <title>TRUST777 Speed Test – Free Internet Speed Tester, Explained Simply</title>
+    <title>TRUST777 Speed Test: Free Internet Speed Test, Explained</title>
     <meta
       name="description"
       content="Test your download, upload, ping and jitter for free. TRUST777 runs 2 tests for an accurate result and explains what your speed means in plain English."
@@ -24,8 +24,14 @@
     <meta property="og:title" content="TRUST777 Speed Test: how fast is your internet, really?" />
     <meta property="og:description" content="Free speed test that runs twice for an accurate result, grades lag under load from A+ to F, and explains your download, upload, ping and jitter in plain English." />
     <meta property="og:url" content="https://trust777-speedtest.trust7.workers.dev/" />
-    <meta property="og:image" content="https://trust777-speedtest.trust7.workers.dev/trust777-icon.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://trust777-speedtest.trust7.workers.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="TRUST777 Speed Test: how fast is your internet, really? Live speed graph, A+ to F lag grade, private history." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TRUST777 Speed Test: how fast is your internet, really?" />
+    <meta name="twitter:description" content="Free speed test with a live graph, an A+ to F lag grade and plain-English results." />
+    <meta name="twitter:image" content="https://trust777-speedtest.trust7.workers.dev/og-image.png" />
 
     <!-- Structured data: tells Google in its own language that this is a free web app -->
     <script type="application/ld+json">
@@ -106,7 +112,7 @@
     <!-- ===== HEADER: logo + navigation ===== -->
     <header class="site-header">
       <a class="logo" href="/" aria-label="TRUST777 home">
-        <img src="/trust777-icon.png" alt="" width="44" height="44" />
+        <picture><source type="image/webp" srcset="/trust777-icon-88.webp" /><img src="/trust777-icon.png" alt="" width="44" height="44" /></picture>
         <span>TRUST<b>777</b></span>
       </a>
       <p class="header-title">Internet Speed Tester</p>
@@ -143,7 +149,7 @@
           </div>
         </div>
 
-        <p class="phase" id="phase">Ready when you are</p>
+        <p class="phase" id="phase" aria-live="polite">Ready when you are</p>
         <button class="btn-start" id="start-btn" type="button">Start test</button>
         <p id="site-stats" class="site-stats" aria-live="polite"></p>
 
@@ -256,7 +262,8 @@
     <footer class="site-footer">
       <p>© 2026 TRUST777</p>
       <p>Measurements run on Cloudflare's global network. We record anonymous usage totals only. No personal data is collected.</p>
-      <p><a href="guides/">Guides</a> &middot; <a href="privacy">Privacy</a> &middot; <a href="https://github.com/TRUST-777-Hub/trust777-speedtest">GitHub</a></p>
+      <p><a href="guides/">Guides</a> &middot; <a href="guides/">FAQ</a> &middot; <a href="privacy">Privacy</a> &middot; <a href="terms/">Terms</a> &middot; <a href="accessibility/">Accessibility</a> &middot; <a href="changelog/">Changelog</a></p>
+      <p><a href="https://github.com/TRUST-777-Hub/trust777-speedtest/issues">Support and feedback</a> &middot; <a href="https://www.cloudflarestatus.com" rel="noopener">Service status</a> &middot; <a href="https://github.com/TRUST-777-Hub/trust777-speedtest">Source code on GitHub</a></p>
     </footer>
 
     <script type="module" src="/src/main.js"></script>

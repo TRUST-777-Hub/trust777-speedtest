@@ -1,0 +1,7 @@
+# Security contact for TRUST777 Speed Test
+# Please report vulnerabilities privately through GitHub (link below), not in a public issue.
+Contact: https://github.com/TRUST-777-Hub/trust777-speedtest/security/advisories/new
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: en
+Canonical: https://trust777-speedtest.trust7.workers.dev/.well-known/security.txt
+Policy: https://github.com/TRUST-777-Hub/trust777-speedtest/security/policy

@@ -4,7 +4,10 @@
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Run our worker for every request, so security headers, the HTTPS redirect
+    // and caching rules (worker/index.js) apply to every page and file
+    "run_worker_first": true
   },
   "durable_objects": {
     "bindings": [{ "name": "COUNTER", "class_name": "Counter" }]

@@ -1,0 +1,26 @@
+# TRUST777 Speed Test
+
+> Free, open-source internet speed test that measures download, upload, ping and jitter, explains what the results mean in plain English, and grades how much the connection lags when busy (bufferbloat) from A+ to F. No account, no ads, no tracking.
+
+TRUST777 Speed Test runs two measurement runs against Cloudflare's global network and averages them. It rates the connection on a 7-level scale (Very Slow to Ultra), scores 8 everyday activities (browsing and email, HD and 4K streaming, video calls, online and cloud gaming, uploading big files, a busy household), and gives safe, optional tips for Windows 11. It shows a live speed graph and keeps a private speed history on the user's own device.
+
+It is available as a website, a Windows app in the Microsoft Store (also via winget), an installable phone web app, and a Chrome/Edge browser extension. It is built with plain JavaScript and Vite, runs on Cloudflare Workers, and the Windows app uses Tauri.
+
+## Use it
+
+- [Speed test](https://trust777-speedtest.trust7.workers.dev/): run a free test in the browser
+- [Windows app in the Microsoft Store](https://apps.microsoft.com/detail/9NKB0GXK3SJW): signed by Microsoft
+- [Source code on GitHub](https://github.com/TRUST-777-Hub/trust777-speedtest): MIT license
+
+## Guides
+
+- [What is a good internet speed?](https://trust777-speedtest.trust7.workers.dev/guides/what-is-a-good-internet-speed/)
+- [What are ping and jitter?](https://trust777-speedtest.trust7.workers.dev/guides/what-is-ping-and-jitter/)
+- [Why is my Wi-Fi slow on Windows 11?](https://trust777-speedtest.trust7.workers.dev/guides/why-is-my-wifi-slow-windows-11/)
+
+## About
+
+- [Privacy policy](https://trust777-speedtest.trust7.workers.dev/privacy)
+- [Terms of use](https://trust777-speedtest.trust7.workers.dev/terms/)
+- [Accessibility statement](https://trust777-speedtest.trust7.workers.dev/accessibility/)
+- [Changelog](https://trust777-speedtest.trust7.workers.dev/changelog/)
