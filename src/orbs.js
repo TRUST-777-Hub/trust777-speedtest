@@ -1,4 +1,4 @@
-// orbs.js: 13 soft white bubbles that float around the orange band,
+// orbs.js: 13 soft white bubbles (plus two slithering snakes from snakes.js) that float around the orange band,
 // bump into each other and glow brighter where they overlap, like bubbles in water.
 //
 // How it works (a tiny physics simulation, about 60 times a second):
@@ -8,6 +8,8 @@
 //    We let them overlap a bit first, so they look like they fuse before bouncing.
 // 4. A gentle wobble keeps the paths curvy instead of straight lines.
 // It pauses when the band is off screen or the tab is hidden, so it costs nothing then.
+
+import { createSnakes } from './snakes.js'
 
 const box = document.querySelector('.orbs')
 const COUNT = 13
@@ -43,6 +45,8 @@ if (box) {
       b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0)`
     })
   }
+
+  const snakes = createSnakes(box)
 
   // The "solid" part of a bubble is smaller than its soft glow,
   // so glows overlap (and fuse) before the bubbles bounce apart.
@@ -117,6 +121,8 @@ if (box) {
     const dt = Math.min(0.05, (time - (last || time)) / 1000) // seconds since last frame
     last = time
     step(dt, time)
+    snakes.update(dt, time)
+    snakes.draw()
     requestAnimationFrame(frame)
   }
   function start() {
@@ -138,6 +144,6 @@ if (box) {
   let resizeTimer
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer)
-    resizeTimer = setTimeout(setup, 200)
+    resizeTimer = setTimeout(() => { setup(); snakes.resize() }, 200)
   })
 }

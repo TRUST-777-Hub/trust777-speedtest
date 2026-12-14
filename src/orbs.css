@@ -31,3 +31,12 @@ main { overflow-x: clip; }                            /* bubbles never cause sid
   background: radial-gradient(circle, rgb(255 255 255 / 0.30) 0%, rgb(255 255 255 / 0.12) 42%, rgb(255 255 255 / 0) 70%);
   will-change: transform;
 }
+
+/* The two snakes are drawn on one see-through canvas covering the band */
+.orbs canvas.orb-snakes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.42;   /* drawn in solid white, then made see-through all at once, so the body looks smooth */
+}
