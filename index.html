@@ -22,15 +22,15 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TRUST777" />
     <meta property="og:title" content="TRUST777 Speed Test: how fast is your internet, really?" />
-    <meta property="og:description" content="Free speed test that runs twice for an accurate result, grades lag under load from A+ to F, and explains your download, upload, ping and jitter in plain English." />
+    <meta property="og:description" content="Free speed test with a racing-style dial, a live graph and real-life download times. Runs twice for an accurate result and explains it in plain English." />
     <meta property="og:url" content="https://trust777-speedtest.trust7.workers.dev/" />
     <meta property="og:image" content="https://trust777-speedtest.trust7.workers.dev/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="TRUST777 Speed Test: how fast is your internet, really? Live speed graph, A+ to F lag grade, private history." />
+    <meta property="og:image:alt" content="TRUST777 Speed Test: how fast is your internet, really? Racing-style dial, live speed graph, private history." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="TRUST777 Speed Test: how fast is your internet, really?" />
-    <meta name="twitter:description" content="Free speed test with a live graph, an A+ to F lag grade and plain-English results." />
+    <meta name="twitter:description" content="Free speed test with a racing-style dial, a live graph and plain-English results." />
     <meta name="twitter:image" content="https://trust777-speedtest.trust7.workers.dev/og-image.png" />
 
     <!-- Structured data: tells Google in its own language that this is a free web app -->
@@ -47,12 +47,13 @@
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Windows, macOS, Android, iOS, Linux",
             "browserRequirements": "Requires a modern web browser with JavaScript",
-            "description": "Free, open-source internet speed test that measures download, upload, ping and jitter twice, grades how much your connection lags when busy, and explains the result in plain English.",
+            "description": "Free internet speed test that measures download, upload, ping and jitter twice, shows how long real downloads take on your line, and explains the result in plain English.",
             "featureList": [
               "Download and upload speed, ping and jitter",
               "Two runs averaged for an accurate result",
               "Live speed graph while the test runs",
-              "Responsiveness under load (bufferbloat) grade from A+ to F",
+              "Racing-style speed dial with live needle",
+              "Real-life download and upload times for movies, games and backups",
               "Speed history with trend chart, saved only on your device",
               "Plain-language rating for streaming, gaming, video calls and more",
               "Safe Windows tips to improve your connection",
@@ -61,10 +62,7 @@
             "isAccessibleForFree": true,
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
             "publisher": { "@id": "https://trust777-speedtest.trust7.workers.dev/#org" },
-            "sameAs": [
-              "https://apps.microsoft.com/detail/9NKB0GXK3SJW",
-              "https://github.com/TRUST-777-Hub/trust777-speedtest"
-            ]
+            "sameAs": ["https://apps.microsoft.com/detail/9NKB0GXK3SJW"]
           },
           {
             "@type": "SoftwareApplication",
@@ -72,7 +70,7 @@
             "name": "Internet Speed Test BY TRUST777",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Windows 10, Windows 11",
-            "softwareVersion": "1.5.1",
+            "softwareVersion": "1.6.0",
             "downloadUrl": "https://apps.microsoft.com/detail/9NKB0GXK3SJW",
             "installUrl": "https://apps.microsoft.com/detail/9NKB0GXK3SJW",
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -83,8 +81,7 @@
             "@id": "https://trust777-speedtest.trust7.workers.dev/#org",
             "name": "TRUST777",
             "url": "https://trust777-speedtest.trust7.workers.dev/",
-            "logo": "https://trust777-speedtest.trust7.workers.dev/trust777-icon.png",
-            "sameAs": ["https://github.com/TRUST-777-Hub"]
+            "logo": "https://trust777-speedtest.trust7.workers.dev/trust777-icon.png"
           }
         ]
       }
@@ -127,30 +124,20 @@
         <!-- Soft white bubbles floating behind the test (decoration only, see orbs.js) -->
         <div class="orbs" aria-hidden="true"></div>
         <h1 id="test-title">How fast is your internet, <span class="gradient-text">really?</span></h1>
-        <p class="subtitle">
-          We test twice and average the results, then tell you what your speed means in plain English.
-        </p>
+        <p class="subtitle">Two runs, one honest answer, in plain English.</p>
 
-        <!-- The gauge. main.js moves it as speeds come in. -->
-        <div class="gauge">
-          <svg viewBox="0 0 200 120" aria-hidden="true">
-            <defs>
-              <linearGradient id="brand" x1="0" x2="1">
-                <stop offset="0" stop-color="#ff7900" />
-                <stop offset="1" stop-color="#ffae5c" />
-              </linearGradient>
-            </defs>
-            <path class="gauge-track" d="M20 105 A80 80 0 0 1 180 105" />
-            <path class="gauge-fill" d="M20 105 A80 80 0 0 1 180 105" />
-          </svg>
+        <!-- The speedometer. gauge.js draws the dial, numbers and needle;
+             main.js moves it as speeds come in. Start sits in the middle until the test begins. -->
+        <div class="gauge is-idle">
+          <svg viewBox="0 0 240 206" aria-hidden="true"></svg>
           <div class="gauge-readout">
             <span class="gauge-value" id="live-speed">0</span>
-            <span class="gauge-unit">Mbps</span>
+            <span class="gauge-unit">Mbps <span id="gauge-mode"></span></span>
           </div>
+          <button class="btn-start" id="start-btn" type="button">Start</button>
         </div>
 
-        <p class="phase" id="phase" aria-live="polite">Ready when you are</p>
-        <button class="btn-start" id="start-btn" type="button">Start test</button>
+        <p class="phase" id="phase" aria-live="polite">Free. No sign-up. No ads.</p>
         <p id="site-stats" class="site-stats" aria-live="polite"></p>
 
         <!-- Run progress: one dot per run -->
@@ -192,26 +179,25 @@
           <div class="explain">
             <article>
               <h3>Download</h3>
-              <p>How fast data comes to you. Websites, Netflix, YouTube and game downloads all depend on it. Higher is better.</p>
+              <p>Data coming to you: streaming, browsing, games. Higher is better.</p>
             </article>
             <article>
               <h3>Upload</h3>
-              <p>How fast you send data out. Video calls, sending files and backing up photos depend on it. Higher is better.</p>
+              <p>Data you send: video calls, backups. Higher is better.</p>
             </article>
             <article>
               <h3>Ping</h3>
-              <p>The time a tiny message takes to reach the server and come back. Under 30 ms feels instant. Lower is better.</p>
+              <p>Reaction time. Under 30 ms feels instant. Lower is better.</p>
             </article>
             <article>
               <h3>Jitter</h3>
-              <p>How much your ping jumps around. Under 30 ms keeps calls and games smooth. Lower is better.</p>
+              <p>How much ping jumps. Under 30 ms is smooth. Lower is better.</p>
             </article>
           </div>
         </section>
 
         <section id="tips" class="section">
           <h2>Safe ways to speed things up on Windows</h2>
-          <p>Your personal tips will appear here, based on your result.</p>
         </section>
       </div>
 
@@ -219,29 +205,24 @@
       <!-- ===== GUIDES: plain-English answers, also help people find us on Google ===== -->
       <section id="guides" class="section guides-teaser">
         <h2>Internet speed, explained</h2>
-        <p>Short answers to the questions people ask most.</p>
         <ul class="guide-links">
-          <li><a href="guides/what-is-a-good-internet-speed/"><strong>What is a good internet speed?</strong><span>How many Mbps you need for 4K, gaming and a busy home.</span></a></li>
-          <li><a href="guides/what-is-ping-and-jitter/"><strong>What are ping and jitter?</strong><span>Good values for gaming and video calls, and how to lower them.</span></a></li>
-          <li><a href="guides/why-is-my-wifi-slow-windows-11/"><strong>Why is my Wi-Fi slow on Windows 11?</strong><span>8 safe fixes you can undo at any time.</span></a></li>
+          <li><a href="guides/what-is-a-good-internet-speed/"><strong>What is a good internet speed?</strong></a></li>
+          <li><a href="guides/what-is-ping-and-jitter/"><strong>What are ping and jitter?</strong></a></li>
+          <li><a href="guides/why-is-my-wifi-slow-windows-11/"><strong>Why is my Wi-Fi slow on Windows 11?</strong></a></li>
         </ul>
         <p><a class="more-guides" href="guides/">All guides</a></p>
       </section>
 
       <section id="get-app" class="section app-download">
         <h2>Get the TRUST777 app</h2>
-        <p>The same speed test, one tap away. Free, with no ads and no sign-up.</p>
         <div class="app-cards">
           <div class="app-card">
             <h3>Windows</h3>
-            <p>Opens in its own window and updates itself through the Microsoft Store.</p>
             <a class="btn-start btn-link" href="https://apps.microsoft.com/detail/9NKB0GXK3SJW" target="_blank" rel="noopener">Get it from Microsoft</a>
             <p class="data-note">Windows 10 and 11. Verified and signed by Microsoft.</p>
-            <p class="data-note">Prefer no install? <a href="https://github.com/TRUST-777-Hub/trust777-speedtest/releases/latest/download/TRUST777-Portable.exe">Portable version</a> (unsigned, so Windows may warn you).</p>
           </div>
           <div class="app-card" id="android-app">
             <h3 id="phone-title">Android</h3>
-            <p>Adds TRUST777 to your home screen and opens full screen, like any app. Under 1 MB.</p>
             <button class="btn-start btn-link" id="install-btn" type="button">Install on Android</button>
             <ol class="install-help" id="install-help" hidden>
               <li>Open this page in Chrome on your phone.</li>
@@ -261,11 +242,11 @@
 
     <footer class="site-footer">
       <p>© 2026 TRUST777</p>
-      <p>Measurements run on Cloudflare's global network. We record anonymous usage totals only. No personal data is collected.</p>
-      <p><a href="guides/">Guides</a> &middot; <a href="guides/">FAQ</a> &middot; <a href="privacy">Privacy</a> &middot; <a href="terms/">Terms</a> &middot; <a href="accessibility/">Accessibility</a> &middot; <a href="changelog/">Changelog</a></p>
-      <p><a href="https://github.com/TRUST-777-Hub/trust777-speedtest/issues">Support and feedback</a> &middot; <a href="https://www.cloudflarestatus.com" rel="noopener">Service status</a> &middot; <a href="https://github.com/TRUST-777-Hub/trust777-speedtest">Source code on GitHub</a></p>
+      <p>Measured on Cloudflare's network. No personal data collected.</p>
+      <p><a href="guides/">Guides</a> &middot; <a href="privacy">Privacy</a> &middot; <a href="terms/">Terms</a> &middot; <a href="accessibility/">Accessibility</a> &middot; <a href="changelog/">Changelog</a> &middot; <a href="https://www.cloudflarestatus.com" rel="noopener">Service status</a></p>
     </footer>
 
+    <script type="module" src="/src/app.js"></script>
     <script type="module" src="/src/main.js"></script>
     <script type="module" src="/src/pwa.js"></script>
     <script type="module" src="/src/fx.js"></script>

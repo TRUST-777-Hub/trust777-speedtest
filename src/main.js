@@ -5,6 +5,7 @@ import { runOneTest } from './speedtest.js'
 import { combineRuns } from './results.js'
 import { rate, activities, tips, LEVELS } from './insights.js'
 import { countVisit, countTest } from './stats.js'
+import { createGauge } from './gauge.js'
 
 countVisit()   // this page load counts as 1 visit
 
@@ -14,8 +15,6 @@ const TOTAL_RUNS = 2
 const startButton = document.querySelector('#start-btn')
 const phaseText = document.querySelector('#phase')
 const afterTest = document.querySelector('#after-test')
-const liveSpeed = document.querySelector('#live-speed')
-const gaugeFill = document.querySelector('.gauge-fill')
 const runDots = document.querySelectorAll('.runs li')
 const runSummary = document.querySelector('#run-summary')
 const fields = {
@@ -49,41 +48,10 @@ function showNumbers(numbers) {
 }
 
 // ----- The gauge -----
-// More colours: we replace the 2-colour gradient with 4 colours, from blue to pink.
-document.querySelector('#brand').innerHTML = `
-  <stop offset="0" stop-color="#2f6bff" />
-  <stop offset="0.35" stop-color="#00c2ff" />
-  <stop offset="0.7" stop-color="#ca6ce6" />
-  <stop offset="1" stop-color="#ff5fa2" />`
-
-const gauge = document.querySelector('.gauge')
-const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-let gaugeTarget = 0   // the speed we want to show
-let gaugeShown = 0    // the speed currently drawn (it chases the target)
-
-// Draws the arc and the number. The arc is 252 units long: 252 = empty, 0 = full.
-// We use a "log scale" so 10, 100 and 1000 Mbps are spread evenly.
-// Otherwise everything under 100 Mbps would barely move the needle.
-function drawGauge(mbps) {
-  const fraction = Math.min(Math.log10(1 + mbps) / Math.log10(1001), 1)
-  gaugeFill.style.strokeDashoffset = 252 * (1 - fraction)
-  liveSpeed.textContent = show(mbps)
-}
-
-// The animation loop. The browser calls it about 60 times a second.
-// Each time, the shown speed moves 25% of the way to the target,
-// which looks fast and smooth instead of jumpy.
-function animateGauge() {
-  gaugeShown += (gaugeTarget - gaugeShown) * (calmMotion ? 1 : 0.25)
-  drawGauge(gaugeShown)
-  requestAnimationFrame(animateGauge)
-}
-requestAnimationFrame(animateGauge)
-
-// Other code just sets the target; the loop does the drawing.
-function setGauge(mbps) {
-  gaugeTarget = mbps
-}
+// gauge.js draws the racing dial and moves the needle on a spring.
+const gauge = createGauge(document.querySelector('.gauge'))
+const setGauge = (mbps) => gauge.set(mbps)
+const MODE_TEXT = { latency: 'ping', download: 'download', upload: 'upload' }
 
 // Fills in the rating, the activity scores and the Windows tips.
 // The `...${}...` strings are "template literals": text with values dropped in.
@@ -155,12 +123,12 @@ startButton.addEventListener('click', async () => {
 
   // 1. Reset the page and lock the button.
   startButton.disabled = true
-  startButton.textContent = 'Testing...'
   afterTest.hidden = true
   runSummary.textContent = ''
   showNumbers({})
   setGauge(0)
-  gauge.classList.add('testing')   // switches on the colour glow
+  gauge.mode('')
+  gauge.state('testing')   // hides Start, shows the needle, switches on the glow
   window.dispatchEvent(new CustomEvent('trust777:start'))   // tells the live graph to start fresh
 
   // 2. Run the test twice in a row, keeping every result.
@@ -172,6 +140,7 @@ startButton.addEventListener('click', async () => {
       phaseText.textContent = `Run ${i + 1} of ${TOTAL_RUNS}: ${PHASE_TEXT[phase] ?? 'testing'}...`
       showNumbers(numbers)
       setGauge(liveMbps)
+      gauge.mode(MODE_TEXT[phase] ?? '')
       // Tells the live graph (livechart.js) about every new speed reading.
       window.dispatchEvent(new CustomEvent('trust777:progress', { detail: { run: i, phase, mbps: liveMbps } }))
     })
@@ -181,7 +150,8 @@ startButton.addEventListener('click', async () => {
       phaseText.textContent = "We couldn't reach the test server. Check your connection and try again."
       setRunDots(-1)
       setGauge(0)
-      gauge.classList.remove('testing')
+      gauge.mode('')
+      gauge.state('done')
       startButton.disabled = false
       startButton.textContent = 'Try again'
       return
@@ -195,9 +165,10 @@ startButton.addEventListener('click', async () => {
   const final = combineRuns(runs)
   console.log('TRUST777 final result:', final)
   setRunDots(TOTAL_RUNS)
-  gauge.classList.remove('testing')
+  gauge.state('done')
   showNumbers(final)
   setGauge(final.download)
+  gauge.mode('download')
 
   runSummary.textContent = runs
     .map((run, i) => `Run ${i + 1}: ${show(run.download)} down / ${show(run.upload)} up`)

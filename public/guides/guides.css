@@ -53,3 +53,13 @@ td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
 .g-cta { background: var(--orange); border: 0; }
 .g-cta h2, .g-cta p { color: #ffffff; }
 .g-cta .g-btn { background: #ffffff; color: var(--orange); box-shadow: 0 10px 30px rgb(0 0 0 / 0.15); }
+
+/* v1.6: TRUST777 scrollbar and smooth page changes (same as the home page) */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #fff4ea; }
+::-webkit-scrollbar-thumb { background: #ff7900; border-radius: 99px; border: 3px solid #fff4ea; }
+::-webkit-scrollbar-thumb:hover { background: #e86d00; }
+::-webkit-scrollbar-thumb:active { background: #c65d00; }
+@supports (-moz-appearance: none) { html { scrollbar-color: #ff7900 #fff4ea; } }
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

@@ -1,10 +1,10 @@
 // history.js: remembers your past results ON THIS DEVICE ONLY (nothing is sent anywhere).
 // It shows a small trend chart and tells you how today's test compares to the last one.
 // The data lives in "localStorage": a tiny notebook every browser keeps per website.
-import { responsiveness } from './responsiveness.js'
-
 const KEY = 'trust777-history'
-const MAX = 20 // keep the last 20 tests
+const MAX = 500   // keeps your last 500 tests (about 40 KB, tiny)
+const CHART = 30  // the trend chart shows the last 30
+const SHOWN = 3   // newest rows in the table; older ones fold away
 
 function load() {
   try { return JSON.parse(localStorage.getItem(KEY)) || [] } catch { return [] }
@@ -13,12 +13,12 @@ function save(list) {
   try { localStorage.setItem(KEY, JSON.stringify(list.slice(-MAX))) } catch { /* private window: just skip */ }
 }
 
-// Our section goes after the responsiveness grade (or after the rating).
+// Our section goes after "Your speed in real life" (or after the rating).
 const section = document.createElement('section')
 section.id = 'history'
 section.className = 'section'
 section.hidden = true
-const anchor = document.querySelector('#responsiveness') || document.querySelector('#verdict')
+const anchor = document.querySelector('#real-life') || document.querySelector('#verdict')
 anchor?.after(section)
 
 const fmt = (n) => (n >= 100 ? Math.round(n) : n.toFixed(1))
@@ -58,7 +58,12 @@ function render(list) {
   if (!list.length) { section.hidden = true; return }
   const last = list[list.length - 1]
   const prev = list[list.length - 2]
-  const recent = list.slice(-5).reverse()
+  const newestFirst = list.slice().reverse()
+  const recent = newestFirst.slice(0, SHOWN)
+  const older = newestFirst.slice(SHOWN)
+  const charted = list.slice(-CHART)
+  const row = (e) => `<tr><td>${when(e.t)}</td><td>${fmt(e.d)}</td><td>${fmt(e.u)}</td><td>${Math.round(e.p)} ms</td></tr>`
+  const head = '<thead><tr><th>When</th><th>Download</th><th>Upload</th><th>Ping</th></tr></thead>'
   const best = Math.max(...list.map((e) => e.d))
   const avg = list.reduce((s, e) => s + e.d, 0) / list.length
 
@@ -77,14 +82,22 @@ function render(list) {
       <div><span>Best ever</span><strong>${fmt(best)} <small>Mbps</small></strong><span class="chg same">avg ${fmt(avg)}</span></div>
     </div>
     <div class="hist-chart-box">
-      <div class="chart-legend dark"><i class="dl"></i>Download <i class="ul"></i>Upload <em>Last ${list.length} test${list.length > 1 ? 's' : ''}</em></div>
-      ${trendChart(list)}
+      <div class="chart-legend dark"><i class="dl"></i>Download <i class="ul"></i>Upload <em>Last ${charted.length} test${charted.length > 1 ? 's' : ''}</em></div>
+      ${trendChart(charted)}
     </div>
     <table class="hist-table">
-      <thead><tr><th>When</th><th>Download</th><th>Upload</th><th>Ping</th><th>Busy grade</th></tr></thead>
-      <tbody>${recent.map((e) => `<tr><td>${when(e.t)}</td><td>${fmt(e.d)}</td><td>${fmt(e.u)}</td><td>${Math.round(e.p)} ms</td><td>${e.g || '-'}</td></tr>`).join('')}</tbody>
+      ${head}
+      <tbody>${recent.map(row).join('')}</tbody>
     </table>
-    <p class="hist-note">Saved only on this device. Nothing leaves your computer.</p>`
+    ${
+      older.length
+        ? `<details class="hist-older">
+             <summary>Show ${older.length} older test${older.length > 1 ? 's' : ''}</summary>
+             <table class="hist-table"><tbody>${older.map(row).join('')}</tbody></table>
+           </details>`
+        : ''
+    }
+    <p class="hist-note">Saved only on this device.</p>`
   section.hidden = false
 
   section.querySelector('#hist-clear').addEventListener('click', () => {
@@ -103,7 +116,6 @@ window.addEventListener('trust777:result', ({ detail }) => {
     u: +(detail.upload || 0).toFixed(2),
     p: +(detail.ping || 0).toFixed(1),
     j: +(detail.jitter || 0).toFixed(1),
-    g: responsiveness(detail)?.grade || '',
   })
   save(list)
   render(load().length ? load() : list)

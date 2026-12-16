@@ -116,29 +116,6 @@ a { color: inherit; }
   margin: 0.6rem auto 0;
 }
 
-/* --- Gauge --- */
-.gauge { position: relative; width: min(360px, 100%); margin: 1.25rem auto 0; }
-.gauge svg { display: block; width: 100%; }
-.gauge-track, .gauge-fill { fill: none; stroke-width: 14; stroke-linecap: round; }
-.gauge-track { stroke: var(--line); }
-.gauge-fill {
-  stroke: url(#brand);
-  stroke-dasharray: 252;      /* length of the arc */
-  stroke-dashoffset: 252;     /* 252 = empty, 0 = full. JS will change this. */
-}
-.gauge-readout {
-  position: absolute;
-  left: 0; right: 0; bottom: 0.3rem;
-  display: flex; flex-direction: column; align-items: center;
-}
-.gauge-value {
-  font-family: var(--font-heading);
-  font-size: 3.6rem;
-  font-weight: 700;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;   /* digits stay the same width while counting */
-}
-.gauge-unit { color: var(--muted); font-size: 1.1rem; font-weight: 600; }
 
 .phase { color: var(--muted); font-size: 1.1rem; margin: 0.75rem 0 0; min-height: 1.6em; }
 
@@ -275,16 +252,9 @@ a { color: inherit; }
 
 .run-summary { color: var(--muted); font-size: 0.95rem; margin: 0.6rem 0 0; min-height: 1.5em; }
 
-/* While testing, the gauge glows and slowly shifts colour */
-.gauge.testing svg { animation: gauge-glow 1.6s ease-in-out infinite alternate; }
-@keyframes gauge-glow {
-  from { filter: drop-shadow(0 0 6px rgb(47 107 255 / 0.55)) hue-rotate(0deg); }
-  to   { filter: drop-shadow(0 0 18px rgb(255 95 162 / 0.6)) hue-rotate(35deg); }
-}
 
 /* People who turn off animations in Windows settings get a calm page */
 @media (prefers-reduced-motion: reduce) {
-  .gauge.testing svg { animation: none; }
   .runs li.active::before { animation: none; }
 }
 
@@ -508,13 +478,6 @@ body { background: var(--bg); color: var(--text); }
 .test-panel .subtitle, .test-panel .data-note, .test-panel .phase, .test-panel .site-stats,
 .test-panel .run-summary, .test-panel .runs, .test-panel .gauge-unit { color: rgb(255 255 255 / 0.92); }
 
-/* Gauge: white arc on orange */
-.test-panel .gauge-track { stroke: rgb(255 255 255 / 0.3); }
-.test-panel .gauge stop { stop-color: #ffffff; }
-@keyframes gauge-glow {
-  from { filter: drop-shadow(0 0 4px rgb(255 255 255 / 0.4)); }
-  to   { filter: drop-shadow(0 0 16px rgb(255 255 255 / 0.85)); }
-}
 
 /* White Start button with orange text */
 .test-panel .btn-start { background: #ffffff; color: var(--orange); box-shadow: 0 10px 30px rgb(0 0 0 / 0.15); }
@@ -542,3 +505,49 @@ body { background: var(--bg); color: var(--text); }
 .level-0 .status { color: var(--slow); background: rgb(217 48 37 / 0.08); }
 .btn-start { box-shadow: 0 10px 30px rgb(255 121 0 / 0.3); }
 .more-guides { color: var(--orange); }
+
+/* =========================================================
+   14. v1.6: SMOOTH AND NATIVE FEEL
+   ========================================================= */
+
+/* Scrollbar in TRUST777 colours (Windows app, Chrome, Edge).
+   Orange handle, darker while you hover or drag it. */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #fff4ea; }
+::-webkit-scrollbar-thumb {
+  background: #ff7900;
+  border-radius: 99px;
+  border: 3px solid #fff4ea;          /* a little gap around the handle, like Windows 11 */
+}
+::-webkit-scrollbar-thumb:hover { background: #e86d00; }
+::-webkit-scrollbar-thumb:active { background: #c65d00; }
+::-webkit-scrollbar-corner { background: #fff4ea; }
+/* Firefox uses the standard property instead */
+@supports (-moz-appearance: none) {
+  html { scrollbar-color: #ff7900 #fff4ea; }
+}
+
+/* Smooth fade when moving between pages (home, guides, privacy...) */
+@view-transition { navigation: auto; }
+
+/* Results glide in one after another when the test finishes */
+#after-test:not([hidden]) > section { animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+#after-test > section:nth-child(2) { animation-delay: 0.08s; }
+#after-test > section:nth-child(3) { animation-delay: 0.16s; }
+#after-test > section:nth-child(4) { animation-delay: 0.24s; }
+#after-test > section:nth-child(5) { animation-delay: 0.32s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Gentle hover lift on cards */
+.metric, .guide-links a, .app-card { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.guide-links a:hover { transform: translateY(-2px); }
+.guide-links strong { margin-bottom: 0; }
+
+/* Inside the Windows app: it already is the app, and text that isn't
+   meant to be copied shouldn't light up blue when clicked. */
+.is-app .site-header, .is-app .gauge, .is-app .runs, .is-app button { user-select: none; -webkit-user-select: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #after-test:not([hidden]) > section { animation: none; }
+  @view-transition { navigation: none; }
+}

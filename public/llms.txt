@@ -1,8 +1,8 @@
 # TRUST777 Speed Test
 
-> Free, open-source internet speed test that measures download, upload, ping and jitter, explains what the results mean in plain English, and grades how much the connection lags when busy (bufferbloat) from A+ to F. No account, no ads, no tracking.
+> Free internet speed test that measures download, upload, ping and jitter, explains what the results mean in plain English, and shows how long real downloads (movies, games, backups) take on the user's line. No account, no ads, no tracking.
 
-TRUST777 Speed Test runs two measurement runs against Cloudflare's global network and averages them. It rates the connection on a 7-level scale (Very Slow to Ultra), scores 8 everyday activities (browsing and email, HD and 4K streaming, video calls, online and cloud gaming, uploading big files, a busy household), and gives safe, optional tips for Windows 11. It shows a live speed graph and keeps a private speed history on the user's own device.
+TRUST777 Speed Test runs two measurement runs against Cloudflare's global network and averages them. It rates the connection on a 7-level scale (Very Slow to Ultra), scores 8 everyday activities (browsing and email, HD and 4K streaming, video calls, online and cloud gaming, uploading big files, a busy household), and gives safe, optional tips for Windows 11. It has a racing-style speed dial, shows a live speed graph and keeps a private speed history on the user's own device.
 
 It is available as a website, a Windows app in the Microsoft Store (also via winget), an installable phone web app, and a Chrome/Edge browser extension. It is built with plain JavaScript and Vite, runs on Cloudflare Workers, and the Windows app uses Tauri.
 
@@ -10,7 +10,6 @@ It is available as a website, a Windows app in the Microsoft Store (also via win
 
 - [Speed test](https://trust777-speedtest.trust7.workers.dev/): run a free test in the browser
 - [Windows app in the Microsoft Store](https://apps.microsoft.com/detail/9NKB0GXK3SJW): signed by Microsoft
-- [Source code on GitHub](https://github.com/TRUST-777-Hub/trust777-speedtest): MIT license
 
 ## Guides
 

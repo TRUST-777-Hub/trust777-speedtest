@@ -1,4 +1,4 @@
-/* pro.css: styles for the three pro features (live graph, busy-line grade, history). */
+/* pro.css: styles for the extra features (live graph, speed in real life, history). */
 
 [hidden] { display: none !important; }
 
@@ -22,26 +22,39 @@
 .live-chart canvas { display: block; width: 100%; height: 140px; }
 .chart-peaks { margin: 0.45rem 0 0; font-size: 0.85rem; color: rgb(255 255 255 / 0.95); min-height: 1.2em; }
 
-/* ---------- 2. Responsiveness under load (bufferbloat grade) ---------- */
-.resp { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; }
-.resp-grade {
-  width: 108px; height: 108px; border-radius: 26px;
-  display: grid; place-items: center;
-  font-family: var(--font-heading); font-weight: 800; font-size: 2.8rem; color: #fff;
+/* ---------- 2. Your speed in real life ---------- */
+.rl-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.rl-toggle { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.rl-toggle button {
+  font: 600 0.92rem var(--font-heading); color: var(--muted);
+  background: none; border: 0; border-radius: 999px; padding: 0.45rem 1.1rem; cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
 }
-.grade-top { background: linear-gradient(135deg, #1e8e5a, #2fbf7a); }
-.grade-ok  { background: linear-gradient(135deg, #ff7900, #ffa24a); }
-.grade-mid { background: linear-gradient(135deg, #c26a00, #e08c1e); }
-.grade-low { background: linear-gradient(135deg, #d93025, #f0584c); }
-.resp-body h2 { margin-top: 0.15rem !important; }
-.resp-body > p:not(.verdict-label) { max-width: 44em; }
-.resp-bars { margin: 1rem 0 0.6rem; display: grid; gap: 0.55rem; max-width: 560px; }
-.resp-bars div { display: grid; grid-template-columns: 7.5rem 1fr 4.5rem; align-items: center; gap: 0.75rem; font-size: 0.95rem; }
-.resp-bars span { color: var(--muted); }
-.resp-bars b { display: block; height: 12px; border-radius: 99px; background: #1e8e5a; transition: width 0.8s ease; }
-.resp-bars b.busy { background: var(--orange); }
-.resp-bars em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-.resp-note { font-size: 0.88rem !important; }
+.rl-toggle button[aria-pressed="true"] { background: var(--orange); color: #fff; box-shadow: 0 4px 14px rgb(255 121 0 / 0.3); }
+.rl-list {
+  list-style: none; padding: 0; margin: 1.1rem 0 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem;
+}
+.rl-list li {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 0.9rem 1rem 0.8rem; display: grid; gap: 0.55rem;
+  animation: rl-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.rl-list li:nth-child(2) { animation-delay: 0.05s; }
+.rl-list li:nth-child(3) { animation-delay: 0.1s; }
+.rl-list li:nth-child(4) { animation-delay: 0.15s; }
+.rl-list li:nth-child(5) { animation-delay: 0.2s; }
+@keyframes rl-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rl-top { display: grid; gap: 0.1rem; }
+.rl-top strong { font-family: var(--font-heading); font-size: 0.98rem; line-height: 1.3; }
+.rl-top span { color: var(--muted); font-size: 0.82rem; }
+.rl-bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.rl-bar i {
+  display: block; height: 100%; border-radius: inherit; background: var(--gradient);
+  transform: scaleX(0); transform-origin: left;
+}
+.rl-list.go .rl-bar i { transform: scaleX(var(--w, 1)); transition: transform var(--fill-time, 1s) cubic-bezier(0.45, 0, 0.25, 1); }
+.rl-time { margin: 0 !important; font: 800 1.45rem var(--font-heading); color: var(--text) !important; font-variant-numeric: tabular-nums; }
 
 /* ---------- 3. Speed history ---------- */
 .hist-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
@@ -77,22 +90,33 @@
 .hist-dots.ul path { stroke: #1b1b1f; }
 .hist-empty { padding: 1.5rem 0; text-align: center; }
 
-.hist-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.hist-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
 .hist-table th { text-align: left; color: var(--muted); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); }
 .hist-table td { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--line); }
 .hist-note { font-size: 0.88rem !important; margin-top: 0.75rem !important; }
 
 /* ---------- Phones ---------- */
 @media (max-width: 600px) {
-  .resp { grid-template-columns: 1fr; gap: 1rem; }
-  .resp-grade { width: 84px; height: 84px; font-size: 2.2rem; border-radius: 20px; }
-  .resp-bars div { grid-template-columns: 6rem 1fr 4rem; }
   .hist-stats { grid-template-columns: 1fr 1fr; }
-  .hist-table th:nth-child(5), .hist-table td:nth-child(5) { display: none; }
+  .rl-list { grid-template-columns: 1fr 1fr; }
   .live-chart canvas { height: 120px; }
 }
-@media (prefers-reduced-motion: reduce) { .resp-bars b { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rl-list li { animation: none; } .rl-list.go .rl-bar i { transition: none; } }
 @media (max-width: 600px) {
   .hist-table { font-size: 0.85rem; }
   .hist-table td { white-space: nowrap; padding: 0.5rem 0.35rem; }
 }
+
+/* Older history rows fold away */
+.hist-older { margin-top: 0.75rem; }
+.hist-older summary {
+  cursor: pointer; width: fit-content; list-style: none;
+  font: 600 0.92rem var(--font-heading); color: var(--text);
+  padding: 0.45rem 1rem; border: 1.5px solid var(--line); border-radius: 999px;
+  transition: border-color 0.2s ease;
+}
+.hist-older summary::-webkit-details-marker { display: none; }
+.hist-older summary::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 0.6rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform 0.25s ease; }
+.hist-older[open] summary::after { transform: translateY(0) rotate(-135deg); }
+.hist-older summary:hover { border-color: var(--orange); }
+.hist-older .hist-table { margin-top: 0.4rem; border-top: 1px solid var(--line); animation: rl-in 0.35s ease both; }

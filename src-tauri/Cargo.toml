@@ -1,6 +1,6 @@
 [package]
 name = "trust777-speedtest"
-version = "1.5.1"
+version = "1.6.0"
 description = "TRUST777 Speed Test for Windows"
 authors = ["TRUST777"]
 edition = "2021"
@@ -10,6 +10,12 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
+# Opens links to other websites in your normal browser
+tauri-plugin-opener = "2"
+
+# Windows only: lets us colour the title bar and window border
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Graphics_Dwm"] }
 
 # Makes the finished .exe as small as possible
 [profile.release]
