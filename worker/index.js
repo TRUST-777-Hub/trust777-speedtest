@@ -6,6 +6,12 @@
 
 import { DurableObject } from 'cloudflare:workers'
 
+// The one official address of the website...
+const MAIN_HOST = 'trust777speedtester.com'
+// ...and the other addresses that also reach this worker.
+// Pages opened there are forwarded to the official address (see forwardOldAddress).
+const OLD_HOSTS = ['trust777-speedtest.trust7.workers.dev', 'www.trust777speedtester.com']
+
 // A Durable Object is a small, always-correct storage box on Cloudflare.
 // Even if 100 people click at the same second, every click is counted once.
 export class Counter extends DurableObject {
@@ -23,7 +29,7 @@ export class Counter extends DurableObject {
   }
 }
 
-// Lets the GitHub Pages copy of the site talk to this counter too.
+// Lets the Windows app and the browser extension talk to this counter too.
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -49,7 +55,7 @@ const SECURITY_HEADERS = {
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
     "img-src 'self' data: blob:",
-    "connect-src 'self' https://speed.cloudflare.com https://trust777-speedtest.trust7.workers.dev",
+    "connect-src 'self' https://speed.cloudflare.com https://trust777speedtester.com",
     "worker-src 'self'",
     "manifest-src 'self'",
     "base-uri 'self'",
@@ -97,9 +103,35 @@ async function serveSite(request, env, url) {
   return response
 }
 
+// Someone opened an old address (a bookmark, a shared link, a Google result)?
+// Send them to the same page on the official address. 301 means "moved for good",
+// so search engines move our ranking to the new address as well.
+function forwardOldAddress(request, url) {
+  if (!OLD_HOSTS.includes(url.hostname)) return null
+  // Apps and extensions people already installed still count tests on the old address
+  if (url.pathname.startsWith('/api/')) return null
+  // Google re-checks that we own the old address by reading a tag on its home page.
+  // Search Console needs that to accept the move, so only that checker still sees the page.
+  if (url.pathname === '/' && /Google-Site-Verification/i.test(request.headers.get('User-Agent') || '')) return null
+
+  return new Response(null, {
+    status: 301,
+    headers: {
+      Location: `https://${MAIN_HOST}${url.pathname}${url.search}`,
+      // Browsers may remember this for 1 hour, so a mistake is never stuck for long
+      'Cache-Control': 'public, max-age=3600',
+      ...SECURITY_HEADERS,
+    },
+  })
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+
+    // Old address? Forward to the official one.
+    const forward = forwardOldAddress(request, url)
+    if (forward) return forward
 
     // Someone typed http:// ? Send them to the secure https:// address, permanently.
     if (url.protocol === 'http:') {

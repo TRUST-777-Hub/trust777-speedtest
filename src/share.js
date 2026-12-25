@@ -4,7 +4,7 @@
 import './share.css'
 
 const box = document.querySelector('#share-box')
-const SITE = 'https://trust777-speedtest.trust7.workers.dev/'
+const SITE = 'https://trust777speedtester.com/'
 
 // Rounds like the rest of the site: 3.46 -> "3.5", 87.2 -> "87"
 const round = (n) => (n >= 10 ? Math.round(n) : Math.round(n * 10) / 10)

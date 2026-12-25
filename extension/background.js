@@ -7,7 +7,7 @@ import './window-shim.js'                     // must come first, see that file
 import { runOneTest } from '../src/speedtest.js'
 import { combineRuns } from '../src/results.js'
 
-const SITE = 'https://trust777-speedtest.trust7.workers.dev'
+const SITE = 'https://trust777speedtester.com'
 const TOTAL_RUNS = 2
 
 // ----- Install and uninstall -----

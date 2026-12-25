@@ -2,6 +2,10 @@
   "name": "trust777-speedtest",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
+  // Keep the old workers.dev address switched on: installed apps still use its counter,
+  // and worker/index.js forwards its visitors to trust777speedtester.com.
+  // The .com itself is connected in the Cloudflare dashboard (Worker > Domains).
+  "workers_dev": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

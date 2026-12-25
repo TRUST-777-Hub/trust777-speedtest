@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://trust777-speedtest.trust7.workers.dev/sitemap.xml
+Sitemap: https://trust777speedtester.com/sitemap.xml

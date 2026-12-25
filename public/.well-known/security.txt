@@ -3,5 +3,5 @@
 Contact: https://github.com/TRUST-777-Hub/trust777-speedtest/security/advisories/new
 Expires: 2027-12-31T23:00:00.000Z
 Preferred-Languages: en
-Canonical: https://trust777-speedtest.trust7.workers.dev/.well-known/security.txt
+Canonical: https://trust777speedtester.com/.well-known/security.txt
 Policy: https://github.com/TRUST-777-Hub/trust777-speedtest/security/policy

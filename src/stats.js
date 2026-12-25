@@ -2,9 +2,9 @@
 // Every page load adds 1 visit. Every Start click adds 1 test.
 // We only store two numbers. Nothing about who you are.
 
-// The counter lives on our Cloudflare site, so both copies
-// (Cloudflare and GitHub Pages) share the same numbers.
-const API = 'https://trust777-speedtest.trust7.workers.dev/api'
+// The counter lives on our website. The full address is written out because
+// the Windows app uses this file too, and it isn't running on the website.
+const API = 'https://trust777speedtester.com/api'
 
 // Find the counter line. If the page doesn't have one, create it under the Start button.
 let statsLine = document.querySelector('#site-stats')

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TRUST777 Internet Speed Test",
   "short_name": "TRUST777",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Free internet speed test in one click. See what your speed means for streaming, video calls and gaming, in plain English.",
   "action": {
     "default_title": "TRUST777: test my internet speed",
@@ -25,5 +25,5 @@
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
-  "homepage_url": "https://trust777-speedtest.trust7.workers.dev"
+  "homepage_url": "https://trust777speedtester.com"
 }

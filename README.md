@@ -6,7 +6,7 @@
 
 **A free internet speed test that explains your results in plain English.**
 
-[![Live site](https://img.shields.io/badge/Try_it-Live_site-FF7900?style=for-the-badge)](https://trust777-speedtest.trust7.workers.dev)
+[![Live site](https://img.shields.io/badge/Try_it-Live_site-FF7900?style=for-the-badge)](https://trust777speedtester.com)
 [![Windows app](https://img.shields.io/badge/Download-Windows_app-1b1b1f?style=for-the-badge&logo=windows)](https://github.com/TRUST-777-Hub/trust777-speedtest/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5d5d66?style=for-the-badge)](LICENSE)
 
@@ -36,7 +36,7 @@ Most speed tests show you a number and leave you guessing. TRUST777 tells you wh
 
 | Platform | How |
 | --- | --- |
-| **Web** | Open [trust777-speedtest.trust7.workers.dev](https://trust777-speedtest.trust7.workers.dev) in any browser. |
+| **Web** | Open [trust777speedtester.com](https://trust777speedtester.com) in any browser. |
 | **Windows 10 and 11** | Download `TRUST777-Portable.exe` from the [latest release](https://github.com/TRUST-777-Hub/trust777-speedtest/releases/latest) and double-click it. No install needed. |
 | **Android** | Open the site in Chrome and tap **Install on Android**. |
 | **iPhone and iPad** | Open the site, tap **Share**, then **Add to Home Screen**. |
@@ -51,7 +51,7 @@ Most speed tests show you a number and leave you guessing. TRUST777 tells you wh
 | --- | --- |
 | Website | Vanilla JavaScript, HTML and CSS, built with [Vite](https://vite.dev) |
 | Measurements | [@cloudflare/speedtest](https://github.com/cloudflare/speedtest) against Cloudflare's global network |
-| Hosting | Cloudflare Workers (static assets), mirrored on GitHub Pages |
+| Hosting | Cloudflare Workers (static assets) on trust777speedtester.com |
 | Visitor counter | A Cloudflare Durable Object (`worker/index.js`) |
 | Windows app | [Tauri 2](https://tauri.app), built automatically by GitHub Actions on each version tag |
 | Phone app | Installable web app (PWA) with a service worker |
@@ -65,7 +65,7 @@ src/            Speed test engine, scoring, gauge, tips and sharing
 public/         Icons, guides, privacy page, sitemap, service worker
 worker/         Cloudflare Worker and visitor counter
 src-tauri/      Windows app wrapper
-.github/        Automatic builds for GitHub Pages and the Windows app
+.github/        Automatic builds for the Windows app and the old-address redirect
 ```
 
 ## Run it locally
@@ -85,10 +85,10 @@ Then open `http://localhost:5173`.
 
 Short, plain-English guides written alongside the app:
 
-- [What is a good internet speed?](https://trust777-speedtest.trust7.workers.dev/guides/what-is-a-good-internet-speed/)
-- [What are ping and jitter?](https://trust777-speedtest.trust7.workers.dev/guides/what-is-ping-and-jitter/)
-- [Why is my Wi-Fi slow on Windows 11?](https://trust777-speedtest.trust7.workers.dev/guides/why-is-my-wifi-slow-windows-11/)
+- [What is a good internet speed?](https://trust777speedtester.com/guides/what-is-a-good-internet-speed/)
+- [What are ping and jitter?](https://trust777speedtester.com/guides/what-is-ping-and-jitter/)
+- [Why is my Wi-Fi slow on Windows 11?](https://trust777speedtester.com/guides/why-is-my-wifi-slow-windows-11/)
 
 ## License
 
-[MIT](LICENSE) © 2026 TRUST777. Read the [privacy notice](https://trust777-speedtest.trust7.workers.dev/privacy).
+[MIT](LICENSE) © 2026 TRUST777. Read the [privacy notice](https://trust777speedtester.com/privacy).

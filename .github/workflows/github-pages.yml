@@ -1,7 +1,8 @@
-# Publishes a second copy of the website on GitHub Pages:
+# Keeps our OLD address working:
 # https://trust-777-hub.github.io/trust777-speedtest/
-# Runs on every push to main, just like Cloudflare does.
-name: Publish to GitHub Pages
+# It no longer holds a copy of the website. It only forwards visitors to
+# https://trust777speedtester.com, which Cloudflare publishes.
+name: Forward the old GitHub address
 
 on:
   push:
@@ -30,19 +31,16 @@ jobs:
       - name: Install website packages
         run: npm install --force
 
-      # GitHub serves the site from a sub-folder, so we tell Vite about it
       - name: Build the website
-        run: npx vite build --base=/trust777-speedtest/
+        run: npm run build
 
-      # Point the sharing links and the logo link at the GitHub address
-      - name: Use the GitHub address inside the page
-        run: |
-          sed -i '/rel="canonical"/!s#https://trust777-speedtest.trust7.workers.dev/#https://trust-777-hub.github.io/trust777-speedtest/#g' dist/index.html
-          sed -i 's#class="logo" href="/"#class="logo" href="./"#' dist/index.html
+      # Turns every page into a small "we moved" page that opens the new address
+      - name: Make the forwarding pages
+        run: node scripts/make-forwarding-site.js
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: dist-forward
 
   deploy:
     needs: build

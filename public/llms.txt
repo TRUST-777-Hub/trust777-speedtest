@@ -8,18 +8,18 @@ It is available as a website, a Windows app in the Microsoft Store (also via win
 
 ## Use it
 
-- [Speed test](https://trust777-speedtest.trust7.workers.dev/): run a free test in the browser
+- [Speed test](https://trust777speedtester.com/): run a free test in the browser
 - [Windows app in the Microsoft Store](https://apps.microsoft.com/detail/9NKB0GXK3SJW): signed by Microsoft
 
 ## Guides
 
-- [What is a good internet speed?](https://trust777-speedtest.trust7.workers.dev/guides/what-is-a-good-internet-speed/)
-- [What are ping and jitter?](https://trust777-speedtest.trust7.workers.dev/guides/what-is-ping-and-jitter/)
-- [Why is my Wi-Fi slow on Windows 11?](https://trust777-speedtest.trust7.workers.dev/guides/why-is-my-wifi-slow-windows-11/)
+- [What is a good internet speed?](https://trust777speedtester.com/guides/what-is-a-good-internet-speed/)
+- [What are ping and jitter?](https://trust777speedtester.com/guides/what-is-ping-and-jitter/)
+- [Why is my Wi-Fi slow on Windows 11?](https://trust777speedtester.com/guides/why-is-my-wifi-slow-windows-11/)
 
 ## About
 
-- [Privacy policy](https://trust777-speedtest.trust7.workers.dev/privacy)
-- [Terms of use](https://trust777-speedtest.trust7.workers.dev/terms/)
-- [Accessibility statement](https://trust777-speedtest.trust7.workers.dev/accessibility/)
-- [Changelog](https://trust777-speedtest.trust7.workers.dev/changelog/)
+- [Privacy policy](https://trust777speedtester.com/privacy)
+- [Terms of use](https://trust777speedtester.com/terms/)
+- [Accessibility statement](https://trust777speedtester.com/accessibility/)
+- [Changelog](https://trust777speedtester.com/changelog/)
